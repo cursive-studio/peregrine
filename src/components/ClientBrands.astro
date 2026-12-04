@@ -20,33 +20,40 @@ const divisions = [
 ---
 
 <section class="bg-band" aria-label="For client brands">
-  <div class="mx-auto max-w-[1440px] px-5 pt-[72px] pb-16 md:px-10 md:pt-32 md:pb-32">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-16 px-5 py-16 md:gap-24 md:px-10 md:py-32">
     {divisions.map((division, index) => (
       <article
         id={division.id}
-        class:list={[
-          "flex scroll-mt-24 flex-col gap-4 md:flex-row md:gap-12",
-          index === 0 ? "pb-10 md:pb-14" : "border-t border-line pt-10 md:pt-14",
-        ]}
+        class="flex scroll-mt-24 flex-col gap-6 md:flex-row md:items-center md:gap-16"
         aria-labelledby={`${division.id}-title`}
       >
-        <div class="flex min-w-0 flex-col gap-3 md:order-1 md:flex-1 md:gap-5">
-          <h3 id={`${division.id}-title`} class="pt-2 text-[30px] leading-[1.05] font-normal tracking-[-0.03em] md:pt-0 md:text-[40px] md:leading-[1.02]">
+        {division.id === "cups" ? (
+          <div class="flex aspect-[4/3] items-end justify-center overflow-hidden bg-[#e8e7e3] px-6 pt-10 md:aspect-auto md:h-[560px] md:w-[60%] md:shrink-0">
+            <div class="flex h-full items-end">
+              <img src="/bottles/tango-ice-blast.webp" alt="Tango Ice Blast reusable dome-lid cup" class="block h-[88%] w-auto mix-blend-multiply" width="2332" height="3886" loading="lazy" decoding="async" />
+              <img src="/bottles/fanta-twister.webp" alt="Frozen Fanta Twister custom vessel" class="-ml-4 block h-[60%] w-auto mix-blend-multiply md:-ml-5" width="1022" height="1806" loading="lazy" decoding="async" />
+              <img src="/bottles/slush-puppy-bone.webp" alt="Slush Puppie bone-shaped slush yard" class="-ml-3 block h-[46%] w-auto mix-blend-multiply md:-ml-4" width="1295" height="1943" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        ) : (
+          <img
+            src="/textiles/textiles-sewing.webp"
+            alt="Hands guiding cream fabric under a sewing machine needle"
+            class="block aspect-[4/3] w-full object-cover md:order-2 md:aspect-auto md:h-[560px] md:w-[60%] md:shrink-0"
+            width="2400"
+            height="1601"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+
+        <div class:list={["flex min-w-0 flex-1 flex-col gap-3 md:gap-4", index === 1 && "md:order-1"]}>
+          <h3 id={`${division.id}-title`} class="text-[30px] leading-[1.05] font-normal tracking-[-0.03em] md:text-[40px] md:leading-[1.02]">
             {division.title}
           </h3>
           <p class="max-w-[460px] text-[17px] leading-[1.4] text-muted md:text-lg">{division.copy}</p>
-          <PillLink href={division.href} class="mt-1 md:mt-auto">{division.cta}</PillLink>
+          <PillLink href={division.href} class="mt-2">{division.cta}</PillLink>
         </div>
-
-        {division.id === "cups" ? (
-          <div class="flex h-60 items-end justify-center gap-0 overflow-hidden pt-2 order-first md:order-2 md:h-[280px] md:w-[520px] md:shrink-0">
-            <img src="/bottles/tango-ice-blast.webp" alt="Tango Ice Blast reusable dome-lid cup" class="block h-[90%] w-auto mix-blend-multiply" width="900" height="1500" loading="lazy" decoding="async" />
-            <img src="/bottles/fanta-twister.webp" alt="Frozen Fanta Twister custom vessel" class="-ml-3 block h-[58%] w-auto mix-blend-multiply" width="800" height="1414" loading="lazy" decoding="async" />
-            <img src="/bottles/slush-puppy-bone.webp" alt="Slush Puppie bone-shaped slush yard" class="-ml-2 block h-[44%] w-auto mix-blend-multiply" width="800" height="1200" loading="lazy" decoding="async" />
-          </div>
-        ) : (
-          <img src="/textiles/textiles-hero.webp" alt="Technical fabric swatches" class="order-first block aspect-[4/3] w-full object-cover md:order-2 md:w-[520px] md:shrink-0" width="1536" height="1024" loading="lazy" decoding="async" />
-        )}
       </article>
     ))}
   </div>
