@@ -2,6 +2,9 @@
   "name": "peregrine",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -14,7 +17,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.2.0",
     "@vercel/analytics": "^2.0.1",
-    "astro": "^5.17.1",
+    "astro": "7.4.14",
     "motion": "^12.42.0",
     "qrcode": "1.5.4",
     "tailwindcss": "^4.2.0"
