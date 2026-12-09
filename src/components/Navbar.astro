@@ -1,10 +1,11 @@
 ---
 interface Props {
-  variant?: "overlay" | "solid";
+  variant?: "overlay" | "solid" | "inset";
 }
 
 const { variant = "solid" } = Astro.props;
-const isOverlay = variant === "overlay";
+const isOverlay = variant !== "solid";
+const isInset = variant === "inset";
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const email = "mailto:info@peregrinecreativegroup.com";
 
@@ -18,13 +19,13 @@ const navItems = [
 
 <header
   id="site-header"
-  class:list={["site-header fixed top-0 left-0 z-50 w-full transition-colors duration-300", !isOverlay && "is-solid"]}
+  class:list={["site-header fixed top-0 left-0 z-50 w-full transition-colors duration-300", !isOverlay && "is-solid", isInset && "is-inset"]}
   data-overlay={isOverlay ? "true" : "false"}
 >
   <nav class="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-5 py-4 md:px-10 md:py-5" aria-label="Main navigation">
     <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="Peregrine Creative Group, home">
       <img src="/peregrine-logo.png" alt="" class="nav-logo size-8" width="32" height="32" />
-      <span class="text-[17px] tracking-[-0.01em]">Peregrine</span>
+      <span class="text-[17px] tracking-[-0.01em]">Peregrine{isInset && <span class="hidden sm:inline"> Creative Group</span>}</span>
     </a>
 
     <ul class="hidden items-center gap-7 text-sm whitespace-nowrap lg:flex" role="list">
@@ -41,12 +42,18 @@ const navItems = [
       ))}
     </ul>
 
-    <a href={email} class="group hidden items-center gap-2.5 text-sm lg:inline-flex">
-      <span aria-hidden="true" class="inline-flex size-6 items-center justify-center rounded-full bg-lime text-lime-ink">
-        <svg class="size-3 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-      </span>
-      Get in touch
-    </a>
+    {isInset ? (
+      <a href={email} class="nav-pill hidden min-h-11 items-center rounded-full px-5 text-sm font-medium transition-opacity duration-200 hover:opacity-90 lg:inline-flex">
+        Get in touch
+      </a>
+    ) : (
+      <a href={email} class="group hidden items-center gap-2.5 text-sm lg:inline-flex">
+        <span aria-hidden="true" class="inline-flex size-6 items-center justify-center rounded-full bg-lime text-lime-ink">
+          <svg class="size-3 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </span>
+        Get in touch
+      </a>
+    )}
 
     <div class="flex items-center gap-2 lg:hidden">
       <a href={email} aria-label="Get in touch" class="inline-flex size-11 items-center justify-center rounded-full bg-lime text-lime-ink">
@@ -115,6 +122,26 @@ const navItems = [
   }
   .site-header.is-solid .nav-menu {
     border-color: rgb(21 21 19 / 0.3);
+  }
+
+  /* Inset variant: nav sits inside the homepage hero card */
+  .site-header.is-inset:not(.is-solid) nav {
+    padding-inline: 1.25rem;
+    padding-top: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .site-header.is-inset:not(.is-solid) nav {
+      padding-inline: 2.5rem;
+      padding-top: 1.75rem;
+    }
+  }
+  .site-header .nav-pill {
+    background: #fff;
+    color: var(--color-ink-soft);
+  }
+  .site-header.is-solid .nav-pill {
+    background: var(--color-ink-soft);
+    color: #fff;
   }
 
   .nav-link[aria-current="page"] {
