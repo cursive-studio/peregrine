@@ -56,7 +56,7 @@ const navItems = [
     )}
 
     <div class="flex items-center gap-2 lg:hidden">
-      <a href={email} aria-label="Get in touch" class="inline-flex size-11 items-center justify-center rounded-full bg-lime text-lime-ink">
+      <a href={email} aria-label="Get in touch" class:list={["inline-flex size-11 items-center justify-center rounded-full", isInset ? "nav-pill" : "bg-lime text-lime-ink"]}>
         <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5h11v7h-11z" /><path d="M2.5 4.5 8 9l5.5-4.5" /></svg>
       </a>
       <button

@@ -1,0 +1,87 @@
+---
+const clients = [
+  { src: "/peregrine-client-logos/cola.svg", alt: "Coca-Cola", width: 300, height: 168 },
+  { src: "/peregrine-client-logos/tango.svg", alt: "Tango Ice Blast", width: 305, height: 165, invert: true },
+  { src: "/peregrine-client-logos/vimto.svg", alt: "Vimto", width: 275, height: 136 },
+  { src: "/peregrine-client-logos/frozon-brothers-logo%201.svg", alt: "Frozen Brothers", width: 500, height: 375 },
+  { src: "/peregrine-client-logos/hoburne.svg", alt: "Hoburne Holiday Parks", width: 560, height: 333 },
+  { src: "/peregrine-client-logos/pleasure-beach.svg", alt: "Pleasure Beach Blackpool", width: 500, height: 498, tall: true },
+  { src: "/peregrine-client-logos/steri.svg", alt: "SteriPack", width: 259, height: 194 },
+];
+---
+
+<section class="flex flex-col items-center gap-20 pt-24 pb-32 md:gap-[136px] md:pt-[120px] md:pb-[200px]" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="sr-only">Our experience</h2>
+  <p class="max-w-[920px] px-5 text-center text-[clamp(24px,2.3vw,32px)] leading-[1.2] tracking-[-0.025em] text-charcoal md:px-10">
+    With more than 30 years of combined experience, Peregrine develops products for other brands and creates products of our own — from custom drinkware and garments to LIVA, our Greek extra virgin olive oil brand.
+  </p>
+
+  <h3 class="sr-only">Clients</h3>
+  <div class="client-marquee w-full overflow-hidden">
+    <div class="client-track flex w-max">
+      {[0, 1].map((copy) => (
+        <ul
+          class="flex shrink-0 items-center gap-16 pr-16 md:gap-[120px] md:pr-[120px]"
+          role="list"
+          aria-hidden={copy === 1 ? "true" : undefined}
+        >
+          {clients.map((client) => (
+            <li class="shrink-0">
+              <img
+                src={client.src}
+                alt={copy === 1 ? "" : client.alt}
+                width={client.width}
+                height={client.height}
+                class:list={[
+                  "client-logo block w-auto",
+                  client.tall ? "h-14 md:h-[68px]" : "h-11 md:h-[52px]",
+                  client.invert && "is-inverted",
+                ]}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .client-marquee {
+    --fade: 64px;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+
+  .client-track {
+    animation: marquee 45s linear infinite;
+  }
+
+  .client-marquee:hover .client-track {
+    animation-play-state: paused;
+  }
+
+  .client-logo {
+    filter: grayscale(1);
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+  }
+
+  /* Tango's artwork sits on black; invert it so it reads dark-on-light like the rest */
+  .client-logo.is-inverted {
+    filter: grayscale(1) invert(1);
+  }
+
+  @media (min-width: 768px) {
+    .client-marquee {
+      --fade: 22vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .client-track {
+      animation: none;
+    }
+  }
+</style>

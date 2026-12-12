@@ -1,0 +1,62 @@
+---
+const points = [
+  { title: "rPET", text: "Fully recycled and recyclable PET for our bottles and slush yards." },
+  { title: "Reusable", text: "Refillable, dishwasher-safe cups that replace disposables." },
+  { title: "Less waste", text: "Materials reused and recycled at every stage of production." },
+  { title: "Biodegradable", text: "Cups and straws, with more products to follow." },
+];
+---
+
+<section id="green" class="scroll-mt-20 px-2 pb-2 md:px-4 md:pb-4" aria-labelledby="green-heading">
+  <div class="relative flex flex-col gap-10 overflow-hidden rounded-2xl bg-charcoal px-5 py-8 text-white md:p-12 lg:min-h-[860px] lg:justify-between lg:p-20">
+    <img
+      src="/images/peregreen-meadow.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover"
+      width="1536"
+      height="864"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-[rgb(20_20_18/0.45)]"></div>
+
+    <div class="relative flex flex-col gap-10 lg:flex-row lg:justify-between">
+      <div class="flex max-w-[420px] flex-col gap-5">
+        <h2 id="green-heading" class="text-[clamp(32px,3.4vw,48px)] leading-[1.05] font-medium tracking-[-0.035em]">
+          PereGreen.<br />We’re committed<br class="hidden md:block" /> to being green.
+        </h2>
+        <p class="max-w-[400px] text-[17px] leading-[1.45] tracking-[-0.005em]">
+          We hold ourselves to standards beyond legal and regulatory requirements, with a continuous improvement policy at every stage — from the materials we use to the final product.
+        </p>
+      </div>
+
+      <ul class="grid gap-2 sm:grid-cols-2 md:gap-4 lg:w-[760px] lg:shrink-0" role="list">
+        {points.map((point) => (
+          <li class="glass-tile flex min-h-[150px] flex-col justify-between gap-6 rounded-2xl p-5 md:min-h-[200px] md:p-7">
+            <h3 class="text-[clamp(26px,2.5vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">{point.title}</h3>
+            <p class="max-w-[314px] text-base leading-[1.4] tracking-[-0.005em] text-white/75">{point.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="relative flex flex-wrap gap-2.5">
+      <a href="/reusable-bottles#green" class="inline-flex min-h-[41px] items-center rounded-full bg-white px-[18px] text-sm font-medium text-charcoal transition-opacity hover:opacity-90">
+        Our sustainability approach
+      </a>
+      <a href="/reusable-bottles" class="inline-flex min-h-[41px] items-center rounded-full border border-white/25 bg-white/12 px-[18px] text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20">
+        Explore reusable cups
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .glass-tile {
+    background: rgb(15 15 13 / 0.35);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px);
+  }
+</style>

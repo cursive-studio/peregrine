@@ -53,6 +53,11 @@
   --color-lime: #dde152;
   --color-lime-ink: #0f1f14;
 
+  /* Homepage (My version) palette */
+  --color-charcoal: #1f1f1f;
+  --color-surface: #eeeeee;
+  --color-grey: #a3a3a3;
+
   /* 07 refine type scale */
   --text-display: clamp(56px, 8.9vw, 128px);
   --text-display--line-height: 0.92;

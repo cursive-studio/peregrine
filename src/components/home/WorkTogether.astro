@@ -1,0 +1,35 @@
+---
+const email = "info@peregrinecreativegroup.com";
+---
+
+<section id="contact" class="scroll-mt-20 px-2 pb-2 md:px-4 md:pb-4" aria-labelledby="contact-heading">
+  <div class="flex flex-col gap-8 rounded-xl bg-surface p-3 md:flex-row md:gap-12 md:p-4 md:pl-8">
+    <div class="flex flex-col justify-between gap-8 px-2 pt-4 pb-2 md:w-[624px] md:shrink md:px-0 md:py-4">
+      <div class="flex flex-col gap-6">
+        <h2 id="contact-heading" class="text-[clamp(36px,3.9vw,56px)] leading-[1.05] font-normal tracking-[-0.04em] text-charcoal">
+          Let’s work together.
+        </h2>
+        <p class="max-w-[520px] text-[clamp(18px,1.7vw,24px)] leading-[1.2] tracking-[-0.015em] text-charcoal">
+          Have a product in mind? Whether we’re making products for clients or developing our own, we care about the details and stand behind the finished result.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href={`mailto:${email}`} class="inline-flex min-h-[41px] items-center rounded-full bg-charcoal px-[18px] text-sm font-medium text-white transition-opacity hover:opacity-90">
+          Start a project
+        </a>
+        <a href={`mailto:${email}`} class="inline-flex min-h-[41px] items-center rounded-full bg-white px-[18px] text-sm font-medium text-charcoal transition-opacity hover:opacity-80">
+          {email}
+        </a>
+      </div>
+    </div>
+    <img
+      src="/textiles/textiles-sewing.webp"
+      alt="A garment being stitched on a sewing machine"
+      class="aspect-[688/520] w-full rounded-lg object-cover md:min-w-0 md:flex-1"
+      width="688"
+      height="520"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</section>

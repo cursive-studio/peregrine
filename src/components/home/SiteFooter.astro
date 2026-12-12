@@ -1,0 +1,27 @@
+---
+const email = "info@peregrinecreativegroup.com";
+
+const links = [
+  { label: "Cups & Bottles", href: "/reusable-bottles" },
+  { label: "Garments & Textiles", href: "/textiles" },
+  { label: "LIVA", href: "/liva" },
+  { label: "Sustainability", href: "/#green" },
+];
+---
+
+<footer class="overflow-hidden bg-charcoal text-white" aria-label="Site footer">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-16 px-5 pt-12 pb-8 md:gap-24 md:px-8">
+    <div class="flex flex-col gap-8 text-sm leading-[1.3] sm:flex-row sm:justify-between">
+      <a href={`mailto:${email}`} class="self-start transition-opacity hover:opacity-70">{email}</a>
+      <ul class="flex flex-col gap-1.5" role="list">
+        {links.map((link) => (
+          <li><a href={link.href} class="transition-opacity hover:opacity-70">{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <p aria-hidden="true" class="-mb-[0.06em] text-center text-[23.8vw] leading-[0.9] tracking-[-0.06em] whitespace-nowrap min-[1440px]:text-[343px]">Peregrine</p>
+
+    <p class="text-sm leading-[1.3] sm:text-right">&copy; {new Date().getFullYear()} Peregrine Creative Group</p>
+  </div>
+</footer>
