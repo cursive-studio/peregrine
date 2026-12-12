@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+import PageHero from "../components/PageHero.astro";
 import Container from "../components/Container.astro";
 import FooterContact from "../components/FooterContact.astro";
 ---
@@ -11,40 +13,17 @@ import FooterContact from "../components/FooterContact.astro";
   image="/og/textiles.jpg"
   imageAlt="Garments and textiles by Peregrine Creative Group"
 >
-  <Navbar variant="overlay" />
+  <Navbar variant="inset" />
 
   <main>
-    <!-- Full-bleed Hero -->
-    <section class="relative min-h-screen w-full overflow-hidden" aria-label="Hero">
-      <img
-        src="/textiles/textiles-hero.webp"
-        alt="Textile manufacturing"
-        class="absolute inset-0 h-full w-full object-cover"
-        loading="eager"
-      />
-      <div class="absolute inset-0 bg-black/40"></div>
-
-      <div class="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-end px-6 pb-24 md:px-12 md:pb-32 lg:px-16">
-        <h1 class="max-w-4xl text-4xl leading-[1.08] font-light tracking-tight text-white md:text-5xl lg:text-7xl">
-          Rapid garment solutions for a fast-changing market
-        </h1>
-
-        <div class="mt-16 flex flex-wrap gap-4">
-          <a href="mailto:info@peregrinecreativegroup.com" class="group inline-flex items-center overflow-hidden rounded-xl bg-white text-neutral-900 transition-opacity hover:opacity-90">
-            <span class="px-7 py-4 text-sm font-medium tracking-wide uppercase">Get in touch</span>
-            <span class="flex items-center border-l border-neutral-200 px-5 py-4">
-              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5" /></svg>
-            </span>
-          </a>
-          <a href="#capabilities" class="group inline-flex items-center overflow-hidden rounded-xl border border-white/20 text-white transition-opacity hover:opacity-80">
-            <span class="px-7 py-4 text-sm font-medium tracking-wide uppercase">View capabilities</span>
-            <span class="flex items-center border-l border-white/20 px-5 py-4">
-              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5" /></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      title="Rapid garment solutions for a fast-changing market"
+      image="/textiles/textiles-hero.webp"
+      imageWidth={1536}
+      imageHeight={1024}
+      primary={{ label: "Get in touch", href: "mailto:info@peregrinecreativegroup.com" }}
+      secondary={{ label: "View capabilities", href: "#capabilities" }}
+    />
 
     <!-- Credentials bar -->
     <section class="border-b border-neutral-100 bg-neutral-50 py-10">
@@ -216,12 +195,7 @@ import FooterContact from "../components/FooterContact.astro";
           <p class="mb-10 max-w-md text-base leading-relaxed text-neutral-500">
             Whether you're launching a new apparel line or scaling existing production, we'll help you bring it to market — rapidly and responsibly.
           </p>
-          <a href="/#contact" class="group inline-flex items-center overflow-hidden rounded-xl bg-neutral-900 text-white transition-opacity hover:opacity-90">
-            <span class="px-7 py-4 text-sm font-medium tracking-wide uppercase">Get in Touch</span>
-            <span class="flex items-center border-l border-white/15 px-5 py-4">
-              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5" /></svg>
-            </span>
-          </a>
+          <Button href="#contact" variant="dark">Get in touch</Button>
         </div>
       </Container>
     </section>

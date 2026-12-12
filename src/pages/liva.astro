@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
 import FooterContact from "../components/FooterContact.astro";
 import BatchCertificateLookup from "../components/BatchCertificateLookup.astro";
 
@@ -48,31 +49,29 @@ const supplyChain = [
   image="/og/olive-oil.jpg"
   imageAlt="LIVA organic extra virgin olive oil, distributed by Peregrine Creative Group"
 >
-  <Navbar variant="overlay" />
+  <Navbar variant="inset" />
 
   <main>
     <!-- Hero -->
-    <section class="relative flex min-h-[max(640px,90svh)] w-full flex-col overflow-hidden bg-[#1b1d16] text-white" aria-label="Hero">
-      <img src="/liva/liva-hero.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" width="1536" height="1024" loading="eager" />
-      <div class="absolute inset-0 bg-[rgb(10_12_6/0.55)]"></div>
+    <section class="p-2 md:p-3" aria-label="Hero">
+      <div class="relative flex min-h-[max(600px,calc(100svh-16px))] w-full flex-col overflow-hidden rounded-xl bg-[#1b1d16] text-white md:min-h-[max(680px,calc(100svh-24px))]">
+        <img src="/liva/liva-hero.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" width="1536" height="1024" loading="eager" />
+        <div class="absolute inset-0 bg-[rgb(10_12_6/0.55)]"></div>
 
-      <div class="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-32 pb-14 md:px-10 md:pb-20 lg:px-14 lg:pb-24">
-        <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
-          <h1 class="hero-enter max-w-[12ch] flex-[1_1_640px] text-hero font-medium" data-hero-enter data-hero-delay="0">
-            LIVA organic extra virgin olive oil.
-          </h1>
-          <div class="hero-enter max-w-[380px] flex-[0_1_380px]" data-hero-enter data-hero-delay="0.15">
-            <p class="text-lg leading-normal text-[#e8e8e4]">
-              Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish. Available on Amazon UK, with wholesale supply through Peregrine.
-            </p>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href={amazonUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-[15px] text-[15px] text-ink transition-opacity hover:opacity-90">
-                Buy on Amazon
-              </a>
-              <a href={wholesaleUrl} class="inline-flex items-center gap-2.5 rounded-full border border-white/55 px-6 py-[14px] text-[15px] text-white transition-colors hover:bg-white/10">
-                Wholesale enquiries
-              </a>
-              <a href="#batch-certificate" class="inline-flex items-center rounded-full border border-white/55 px-6 py-[14px] text-[15px] text-white transition-colors hover:bg-white/10">Find your batch certificate</a>
+        <div class="relative flex w-full flex-1 flex-col justify-end px-3 pt-32 pb-6 md:px-7 md:pb-9">
+          <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
+            <h1 class="hero-enter max-w-[12ch] flex-[1_1_640px] text-hero font-medium" data-hero-enter data-hero-delay="0">
+              LIVA organic extra virgin olive oil.
+            </h1>
+            <div class="hero-enter max-w-[380px] flex-[0_1_380px]" data-hero-enter data-hero-delay="0.15">
+              <p class="text-lg leading-normal text-[#e8e8e4]">
+                Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish. Available on Amazon UK, with wholesale supply through Peregrine.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <Button href={amazonUrl} variant="light" external>Buy on Amazon</Button>
+                <Button href={wholesaleUrl} variant="glass">Wholesale enquiries</Button>
+                <Button href="#batch-certificate" variant="glass">Find your batch certificate</Button>
+              </div>
             </div>
           </div>
         </div>
@@ -96,9 +95,7 @@ const supplyChain = [
               </>
             ))}
           </dl>
-          <a href={specSheetUrl} class="mt-8 inline-flex items-center gap-2.5 rounded-full bg-forest px-6 py-[15px] text-[15px] text-white transition-opacity hover:opacity-90">
-            Request the full spec sheet
-          </a>
+          <Button href={specSheetUrl} variant="dark" class="mt-8">Request the full spec sheet</Button>
         </div>
       </div>
     </section>
@@ -167,9 +164,7 @@ const supplyChain = [
           <p class="max-w-[28em] text-lg leading-[1.55] text-muted">
             Robust, with a peppery finish. Made for drizzling over salads, finishing dishes and dipping bread. The 500ml bottle is available on Amazon UK.
           </p>
-          <a href={amazonUrl} target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2.5 self-start rounded-full bg-forest px-6 py-[15px] text-[15px] text-white transition-opacity hover:opacity-90">
-            Buy on Amazon
-          </a>
+          <Button href={amazonUrl} variant="dark" external class="mt-3 self-start">Buy on Amazon</Button>
         </div>
       </div>
     </section>

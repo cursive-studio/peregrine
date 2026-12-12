@@ -1,0 +1,43 @@
+---
+/**
+ * The site's one button: a 44px pill with 14px medium text.
+ * light   — white, for dark images and panels
+ * dark    — charcoal, for light backgrounds
+ * glass   — frosted, the secondary action over images
+ * outline — the secondary action on light backgrounds
+ * Renders a link when `href` is given, otherwise a <button>.
+ */
+interface Props {
+  href?: string;
+  variant?: "light" | "dark" | "glass" | "outline";
+  external?: boolean;
+  type?: "button" | "submit";
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { href, variant = "dark", external = false, type = "button", class: className, ...rest } = Astro.props;
+
+const variantClass = {
+  light: "bg-white text-charcoal hover:opacity-90",
+  dark: "bg-charcoal text-white hover:opacity-90",
+  glass: "border border-white/25 bg-white/12 text-white backdrop-blur-md hover:bg-white/20",
+  outline: "border border-charcoal/20 text-charcoal hover:bg-charcoal/5",
+}[variant];
+
+const classes = [
+  "btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition-[opacity,background-color] duration-200",
+  variantClass,
+  className,
+];
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <slot />
+  </button>
+)}
