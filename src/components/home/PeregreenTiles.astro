@@ -10,16 +10,20 @@ const points = [
 
 <section id="green" class="scroll-mt-20 px-2 pb-2 md:px-4 md:pb-4" aria-labelledby="green-heading">
   <div class="relative flex flex-col gap-10 overflow-hidden rounded-2xl bg-charcoal px-5 py-8 text-white md:p-12 lg:min-h-[860px] lg:justify-between lg:p-20">
-    <img
-      src="/images/peregreen-meadow.jpg"
-      alt=""
-      aria-hidden="true"
+    <video
       class="absolute inset-0 h-full w-full object-cover"
-      width="1536"
-      height="864"
-      loading="lazy"
-      decoding="async"
-    />
+      poster="/videos/peregreen-meadow-poster.jpg"
+      muted
+      loop
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      aria-hidden="true"
+      data-green-video
+    >
+      <source src="/videos/peregreen-meadow-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+      <source src="/videos/peregreen-meadow-1080.mp4" type="video/mp4" />
+    </video>
     <div class="absolute inset-0 bg-[rgb(20_20_18/0.45)]"></div>
 
     <div class="relative flex flex-col gap-10 lg:flex-row lg:justify-between">
@@ -42,12 +46,32 @@ const points = [
       </ul>
     </div>
 
-    <div class="relative flex flex-wrap gap-2.5">
-      <Button href="/reusable-bottles#green" variant="light">Our sustainability approach</Button>
-      <Button href="/reusable-bottles" variant="glass">Explore reusable cups</Button>
+    <div class="relative flex items-end justify-between gap-4">
+      <div class="flex flex-wrap gap-2.5">
+        <Button href="/reusable-bottles#green" variant="light">Our sustainability approach</Button>
+        <Button href="/reusable-bottles" variant="glass">Explore reusable cups</Button>
+      </div>
+      <button
+        type="button"
+        class="grid size-11 shrink-0 place-items-center rounded-full border border-white/35 text-white backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        aria-label="Pause video"
+        data-green-toggle
+      >
+        <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon="pause">
+          <rect x="3.5" y="2.5" width="3" height="11" rx="0.75" />
+          <rect x="9.5" y="2.5" width="3" height="11" rx="0.75" />
+        </svg>
+        <svg class="hidden size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon="play">
+          <path d="M4.5 2.9v10.2a.8.8 0 0 0 1.2.7l8.2-5.1a.8.8 0 0 0 0-1.4L5.7 2.2a.8.8 0 0 0-1.2.7Z" />
+        </svg>
+      </button>
     </div>
   </div>
 </section>
+
+<script>
+  import "../../scripts/green-video";
+</script>
 
 <style>
   .glass-tile {
