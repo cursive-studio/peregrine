@@ -23,21 +23,6 @@
         We bring products<br /> and brands to life.
       </h1>
     </div>
-
-    <button
-      type="button"
-      class="absolute right-3 bottom-6 grid size-11 place-items-center rounded-full border border-white/35 text-white backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:right-7 md:bottom-9"
-      aria-label="Pause video"
-      data-hero-toggle
-    >
-      <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon="pause">
-        <rect x="3.5" y="2.5" width="3" height="11" rx="0.75" />
-        <rect x="9.5" y="2.5" width="3" height="11" rx="0.75" />
-      </svg>
-      <svg class="hidden size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-icon="play">
-        <path d="M4.5 2.9v10.2a.8.8 0 0 0 1.2.7l8.2-5.1a.8.8 0 0 0 0-1.4L5.7 2.2a.8.8 0 0 0-1.2.7Z" />
-      </svg>
-    </button>
   </div>
 </section>
 
@@ -60,28 +45,9 @@
   });
 
   const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-hero-toggle]");
 
-  if (video && toggle) {
-    const pauseIcon = toggle.querySelector("[data-icon='pause']");
-    const playIcon = toggle.querySelector("[data-icon='play']");
-
-    const sync = () => {
-      const paused = video.paused;
-      toggle.setAttribute("aria-label", paused ? "Play video" : "Pause video");
-      pauseIcon?.classList.toggle("hidden", paused);
-      playIcon?.classList.toggle("hidden", !paused);
-    };
-
-    video.addEventListener("play", sync);
-    video.addEventListener("pause", sync);
-    toggle.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
-
-    if (prefersReducedMotion) {
-      sync();
-    } else {
-      video.play().catch(sync);
-    }
+  if (video && !prefersReducedMotion) {
+    video.play().catch(() => {});
   }
 </script>
 
