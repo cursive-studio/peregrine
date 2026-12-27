@@ -1,34 +1,72 @@
 ---
+import BatchAnalysis from './BatchAnalysis.astro';
 import Button from './Button.astro';
 import '../styles/certificates.css';
+
+interface Props {
+  standalone?: boolean;
+}
+
+const Heading = Astro.props.standalone ? 'h1' : 'h2';
 ---
-<div class="certificate-app grid min-w-0 gap-x-20 gap-y-10 lg:grid-cols-2" data-batch-lookup>
-  <slot name="intro" />
-  <div class="min-w-0 self-center">
-    <form id="lookup-form" class="max-w-lg">
-      <label for="batch-number">Batch number</label>
-      <div class="flex flex-wrap gap-3">
-        <input id="batch-number" name="batch" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="batch-help lookup-message" class="min-w-0 flex-[1_1_220px]" />
-        <Button type="submit" variant="dark">Find certificate</Button>
-      </div>
-      <p id="batch-help" class="mt-3 text-sm muted">Use the batch number printed on your bottle.</p>
-    </form>
-    <p id="lookup-message" class="message max-w-lg" role="status" aria-live="polite" aria-atomic="true"></p>
-    <noscript><p class="mt-4 text-sm">Please enable JavaScript to find your certificate, or <a href="mailto:info@peregrinecreativegroup.com" class="underline">contact Peregrine</a> with your batch number.</p></noscript>
-    <slot name="help" />
+<div class="certificate-app min-w-0" data-batch-lookup>
+  <div id="lookup-entry" class="grid min-w-0 gap-x-20 gap-y-10 lg:grid-cols-2">
+    <slot name="intro" />
+    <div class="min-w-0 self-center">
+      <form id="lookup-form" class="max-w-lg">
+        <label for="batch-number">Batch number</label>
+        <div class="flex flex-wrap gap-3">
+          <input id="batch-number" name="batch" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="batch-help lookup-message" class="min-w-0 flex-[1_1_220px]" />
+          <Button type="submit" variant="dark">Find certificate</Button>
+        </div>
+        <p id="batch-help" class="mt-3 text-sm muted">Use the batch number printed on your bottle.</p>
+      </form>
+      <p id="lookup-message" class="message max-w-lg" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p class="mt-4 text-sm">Please enable JavaScript to find your certificate, or <a href="mailto:info@peregrinecreativegroup.com" class="underline">contact Peregrine</a> with your batch number.</p></noscript>
+      <slot name="help" />
+    </div>
   </div>
-  <section id="lookup-result" hidden class="col-span-full min-w-0 border-y border-neutral-200 py-8" aria-label="Batch certificate">
-    <h3 id="result-product" class="text-2xl"></h3>
-    <p class="mt-3 muted">Batch <strong id="result-batch" class="font-medium text-black"></strong></p>
-    <div id="certificate-preview" class="mt-6"></div>
-    <a id="result-link" class="action mt-6" download>Download certificate</a>
-  </section>
+
+  <BatchAnalysis />
+  <div id="lookup-result" hidden class="text-ink-soft">
+    <div class="mb-10 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:mb-14">
+      <Heading id="result-heading" tabindex="-1" class="scroll-mt-28 text-liva-section"></Heading>
+      <p class="flex min-w-0 items-center gap-3 text-subtle">
+        <span class="shrink-0">Batch number</span>
+        <span class="h-4 w-px shrink-0 bg-stone-line"></span>
+        <strong id="result-batch" class="font-medium wrap-anywhere text-ink-soft"></strong>
+      </p>
+    </div>
+    <div id="result-body" class="grid grid-cols-1 gap-x-5 gap-y-7 data-analysis:grid-cols-[118px_minmax(0,1fr)] lg:gap-x-20 lg:data-analysis:grid-cols-[minmax(0,1fr)_50%] lg:data-analysis:grid-rows-[auto_1fr_auto]">
+      <div id="certificate-preview" class="contents"></div>
+      <div class="col-span-full flex flex-col gap-3 sm:flex-row lg:col-span-1 lg:col-end-[-1]">
+        <Button id="result-link" href="#" download>
+          <img src="/liva/analysis/download.svg" alt="" />
+          <span id="download-label">Download PDF</span>
+        </Button>
+        <Button id="trace-again" variant="outline" class="cursor-pointer bg-white">
+          Trace another bottle <img src="/liva/analysis/arrow-right.svg" alt="" />
+        </Button>
+      </div>
+    </div>
+  </div>
 </div>
+
+<style>
+  /* Announce the new heading without drawing a control outline around static text. */
+  #result-heading:focus {
+    outline: none;
+  }
+</style>
 
 <script>
   import { apiBase, certificateRequest } from '../lib/certificate-api';
 
   document.querySelectorAll<HTMLElement>('[data-batch-lookup]').forEach(root => {
+    const entry = root.querySelector<HTMLElement>('#lookup-entry')!;
+    const heading = root.querySelector<HTMLElement>('#result-heading')!;
+    const body = root.querySelector<HTMLElement>('#result-body')!;
+    const analysis = root.querySelector<HTMLTemplateElement>('template[data-batch]')!;
     const form = root.querySelector<HTMLFormElement>('form')!;
     const input = root.querySelector<HTMLInputElement>('input')!;
     const button = root.querySelector<HTMLButtonElement>('button')!;
@@ -42,11 +80,24 @@ import '../styles/certificates.css';
 
     const clearResult = () => {
       result.hidden = true;
+      entry.hidden = false;
+      body.removeAttribute('data-analysis');
       link.removeAttribute('href');
       preview.replaceChildren();
       if (certificateUrl) URL.revokeObjectURL(certificateUrl);
       certificateUrl = undefined;
     };
+    root.querySelector('#trace-again')!.addEventListener('click', () => {
+      clearResult();
+      form.reset();
+      const url = new URL(location.href);
+      if (url.searchParams.has('batch')) {
+        url.searchParams.delete('batch');
+        history.replaceState(history.state, '', url);
+      }
+      input.focus();
+    });
+
     input.addEventListener('input', () => {
       requestId++;
       controller?.abort();
@@ -89,8 +140,23 @@ import '../styles/certificates.css';
         };
         const extension = extensions[file.type];
         if (!extension) throw new Error('This certificate format cannot be displayed. Please contact Peregrine.');
+        // A previously published PDF can be replaced without changing the batch number.
+        let verified = false;
+        if (batch.batch_number === analysis.dataset.batch && extension === 'pdf' && crypto.subtle) {
+          const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+          if (current !== requestId) return;
+          const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+          verified = hash === analysis.dataset.sha256;
+        }
+
         certificateUrl = URL.createObjectURL(file);
-        if (file.type === 'application/pdf') {
+        if (verified) {
+          body.setAttribute('data-analysis', '');
+          preview.append(analysis.content.cloneNode(true));
+          for (const view of preview.querySelectorAll<HTMLAnchorElement>('[data-view-certificate]')) {
+            view.href = certificateUrl;
+          }
+        } else if (extension === 'pdf') {
           const frame = document.createElement('iframe');
           frame.src = certificateUrl;
           frame.title = `Certificate for batch ${batch.batch_number}`;
@@ -105,12 +171,16 @@ import '../styles/certificates.css';
           if (current !== requestId) return;
           preview.append(image);
         }
-        root.querySelector('#result-product')!.textContent = batch.product_name;
+        heading.textContent = verified ? 'Your batch analysis' : batch.product_name;
+        root.querySelector('#download-label')!.textContent = extension === 'pdf' ? 'Download PDF' : 'Download certificate';
         root.querySelector('#result-batch')!.textContent = batch.batch_number;
         link.href = certificateUrl;
         link.download = `certificate-${batch.batch_number.replace(/[^a-z0-9-]/gi, '-')}.${extension}`;
+        message.textContent = '';
+        entry.hidden = true;
         result.hidden = false;
-        message.textContent = 'Certificate found for your batch.';
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: 'instant' });
       } catch (error) {
         if (current === requestId) {
           clearResult();

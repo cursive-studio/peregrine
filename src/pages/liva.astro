@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Button from "../components/Button.astro";
-import FooterContact from "../components/FooterContact.astro";
+import SiteFooter from "../components/home/SiteFooter.astro";
 import BatchCertificateLookup from "../components/BatchCertificateLookup.astro";
 
 const amazonUrl = "https://www.amazon.co.uk/dp/B0GQWBKKBR";
@@ -60,12 +60,12 @@ const supplyChain = [
 
         <div class="relative flex w-full flex-1 flex-col justify-end px-3 pt-32 pb-6 md:px-7 md:pb-9">
           <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
-            <h1 class="hero-enter max-w-[12ch] flex-[1_1_640px] text-hero font-medium" data-hero-enter data-hero-delay="0">
+            <h1 class="hero-enter max-w-[380px] text-[49px] leading-[1.02] tracking-[-0.035em] text-balance" data-hero-enter data-hero-delay="0">
               LIVA organic extra virgin olive oil.
             </h1>
             <div class="hero-enter max-w-[380px] flex-[0_1_380px]" data-hero-enter data-hero-delay="0.15">
               <p class="text-lg leading-normal text-[#e8e8e4]">
-                Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish. Available on Amazon UK, with wholesale supply through Peregrine.
+                Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish.
               </p>
               <div class="mt-7 flex flex-wrap gap-3">
                 <Button href={amazonUrl} variant="light" external>Buy on Amazon</Button>
@@ -80,12 +80,12 @@ const supplyChain = [
 
     <!-- Spec sheet -->
     <section id="spec" class="scroll-mt-24 px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="spec-heading">
-      <div class="mx-auto flex max-w-[1328px] flex-wrap items-start gap-x-20 gap-y-12">
-        <div class="min-w-0 flex-[1_1_440px] bg-stone">
+      <div class="mx-auto grid max-w-[1328px] items-start gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_50%]">
+        <div class="min-w-0 bg-stone">
           <img src="/liva/oil-bottle.webp" alt="LIVA organic extra virgin olive oil, 500ml bottle" class="block aspect-square w-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
         </div>
-        <div class="min-w-0 flex-[1_1_520px]">
-          <h2 id="spec-heading" class="mb-3 text-section font-medium">LIVA Groves Organic Extra Virgin Olive Oil</h2>
+        <div class="min-w-0">
+          <h2 id="spec-heading" class="mb-3 text-liva-section text-balance">LIVA Groves Organic Extra Virgin Olive Oil</h2>
           <p class="mb-10 text-lg leading-normal text-muted">Gold Award, Olympia Awards 2025, for sensory quality and production excellence.</p>
           <dl class="grid grid-cols-[minmax(120px,1fr)_2fr] border-t border-stone-line">
             {spec.map((row) => (
@@ -100,11 +100,11 @@ const supplyChain = [
       </div>
     </section>
 
-    <section id="batch-certificate" class="scroll-mt-24 bg-stone px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="certificate-heading">
+    <section id="batch-certificate" class="scroll-mt-24 bg-stone px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-label="Batch certificate">
       <div class="mx-auto max-w-[1328px]">
         <BatchCertificateLookup>
           <div slot="intro">
-            <h2 id="certificate-heading" class="mb-5 max-w-[18ch] text-section font-medium">Find your batch certificate.</h2>
+            <h2 id="certificate-heading" class="mb-5 text-liva-section">Find your batch certificate.</h2>
             <p class="max-w-lg text-lg leading-normal text-muted">Every bottle has a batch number. Enter yours to find the certificate associated with your olive oil.</p>
           </div>
           <p slot="help" class="mt-8 text-sm text-muted">Need help finding your batch? <a href="mailto:info@peregrinecreativegroup.com" class="underline underline-offset-4">Contact Peregrine</a></p>
@@ -113,9 +113,9 @@ const supplyChain = [
     </section>
 
     <!-- Who we supply -->
-    <section class="bg-stone px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="supply-heading">
+    <section class="bg-stone px-5 pb-20 md:px-10 md:pb-28 lg:px-14 lg:pb-36" aria-labelledby="supply-heading">
       <div class="mx-auto max-w-[1328px]">
-        <h2 id="supply-heading" class="mb-14 text-section font-medium">Who we supply</h2>
+        <h2 id="supply-heading" class="mb-14 text-liva-section">Who we supply</h2>
         <ul class="grid gap-6 md:grid-cols-3" role="list">
           {customers.map((customer) => (
             <li class="flex flex-col gap-3.5 bg-white p-9">
@@ -131,7 +131,7 @@ const supplyChain = [
     <section class="px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="chain-heading">
       <div class="mx-auto max-w-[1328px]">
         <div class="mb-14 flex flex-wrap gap-x-16 gap-y-8">
-          <h2 id="chain-heading" class="max-w-[16ch] flex-[1_1_420px] text-section font-medium">One supply chain, from Kalamata to the UK</h2>
+          <h2 id="chain-heading" class="max-w-[447px] flex-[1_1_420px] text-liva-section">One supply chain, from<br /> Kalamata to the UK</h2>
           <p class="max-w-[32em] flex-[1_1_420px] self-end text-lg leading-[1.55] text-muted">
             Peregrine manages sourcing, quality assurance and UK distribution, so stock stays consistent and every bottle is accounted for.
           </p>
@@ -160,7 +160,7 @@ const supplyChain = [
           decoding="async"
         />
         <div class="flex min-w-0 flex-[1_1_420px] flex-col justify-center gap-5 p-10 md:p-14 lg:p-[72px]">
-          <h2 id="consumer-heading" class="max-w-[14ch] text-section font-medium">Buying for your own kitchen?</h2>
+          <h2 id="consumer-heading" class="text-liva-section text-balance">Buying for your own kitchen?</h2>
           <p class="max-w-[28em] text-lg leading-[1.55] text-muted">
             Robust, with a peppery finish. Made for drizzling over salads, finishing dishes and dipping bread. The 500ml bottle is available on Amazon UK.
           </p>
@@ -170,7 +170,9 @@ const supplyChain = [
     </section>
   </main>
 
-  <FooterContact />
+  <div id="contact" class="scroll-mt-20">
+    <SiteFooter />
+  </div>
 </BaseLayout>
 
 <script>

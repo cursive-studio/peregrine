@@ -34,6 +34,9 @@
   --text-section: clamp(32px, 3.4vw, 44px);
   --text-section--line-height: 1.05;
   --text-section--letter-spacing: -0.025em;
+  --text-liva-section: 29px;
+  --text-liva-section--line-height: 1.1;
+  --text-liva-section--letter-spacing: -0.03em;
 
   --color-ink: #0a0a0a;
   --color-stone: #f2f1ee;

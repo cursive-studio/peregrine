@@ -2,19 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BatchCertificateLookup from './BatchCertificateLookup.astro';
 import Navbar from './Navbar.astro';
+import SiteFooter from './home/SiteFooter.astro';
 ---
 <BaseLayout title="Batch Certificates | LIVA Olive Oil" description="Find the certificate for your LIVA olive oil using the batch number on your bottle.">
   <Navbar variant="solid" />
-  <div class="certificate-app">
-    <main class="mx-auto min-h-[80svh] max-w-[1440px] px-6 pt-36 pb-20 md:px-12 md:pt-40 lg:px-14">
-      <BatchCertificateLookup>
+  <main class="min-h-[80svh] bg-stone px-5 pt-36 pb-20 md:px-10 md:pt-40 md:pb-28 lg:px-14 lg:pb-36">
+    <div class="mx-auto max-w-[1328px]">
+      <BatchCertificateLookup standalone>
         <div slot="intro">
           <p class="mb-6 text-sm muted">LIVA Olive Oil</p>
-          <h1 class="mb-6 max-w-xl text-4xl font-medium leading-tight md:text-5xl">Your bottle.<br />Your batch certificate.</h1>
+          <h1 class="mb-6 max-w-xl text-[49px] leading-[1.02] tracking-[-0.035em]">Your bottle.<br />Your batch certificate.</h1>
           <p class="max-w-lg text-lg muted">Enter the batch number printed on your bottle to view its certificate.</p>
         </div>
         <p slot="help" class="mt-8 text-sm muted">Need help? <a href="mailto:info@peregrinecreativegroup.com" class="underline">Contact Peregrine</a></p>
       </BatchCertificateLookup>
-    </main>
-  </div>
+    </div>
+  </main>
+  <SiteFooter />
 </BaseLayout>
