@@ -16,7 +16,7 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
       <form id="lookup-form" class="max-w-lg">
         <label for="batch-number">Enter your lot number</label>
         <div class="flex flex-wrap gap-3">
-          <input id="batch-number" name="batch" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="batch-help lookup-message" class="min-w-0 flex-[1_1_220px]" />
+          <input id="batch-number" name="batch" placeholder="e.g. L110226-1" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="batch-help lookup-message" class="min-w-0 flex-[1_1_220px] placeholder:text-quiet" />
           <Button type="submit" variant="dark">Find certificate</Button>
         </div>
         <p id="batch-help" class="mt-3 text-sm muted">Use the lot number printed on your bottle.</p>
