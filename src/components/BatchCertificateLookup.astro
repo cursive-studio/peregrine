@@ -60,7 +60,7 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
 </style>
 
 <script>
-  import { apiBase, certificateRequest } from '../lib/certificate-api';
+  import { lookupBase, lookupBatch } from '../lib/certificate-api';
 
   document.querySelectorAll<HTMLElement>('[data-batch-lookup]').forEach(root => {
     const entry = root.querySelector<HTMLElement>('#lookup-entry')!;
@@ -124,10 +124,10 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
       clearResult();
       message.textContent = 'Finding your certificate…';
       try {
-        const batch = await certificateRequest(`/lookup?batch=${encodeURIComponent(batchNumber)}`, { signal });
+        const batch = await lookupBatch(batchNumber, signal);
         if (current !== requestId) return;
         message.textContent = 'Loading your certificate…';
-        const response = await fetch(`${apiBase}/certificate?batch=${encodeURIComponent(batch.batch_number)}`, { signal });
+        const response = await fetch(`${lookupBase}/certificate?batch=${encodeURIComponent(batch.batch_number)}`, { signal });
         if (!response.ok) {
           const error = await response.json().catch(() => null);
           throw new Error(error?.error || 'Unable to load your certificate. Please try again.');

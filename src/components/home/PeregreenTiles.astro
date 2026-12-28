@@ -1,10 +1,10 @@
 ---
 import Button from "../Button.astro";
 const points = [
-  { title: "rPET", text: "Fully recycled and recyclable PET for our bottles and slush yards." },
-  { title: "Reusable", text: "Refillable, dishwasher-safe cups that replace disposables." },
-  { title: "Less waste", text: "Materials reused and recycled at every stage of production." },
-  { title: "Biodegradable", text: "Cups and straws, with more products to follow." },
+  { title: "Recyclable PET", text: "We make reusable cups and bottles from fully recyclable PET." },
+  { title: "Organic olive groves", text: "LIVA’s Koroneiki olives grow in organic groves in Kalamata, Greece." },
+  { title: "Organic cotton", text: "We use organically grown cotton in selected garments and textiles." },
+  { title: "Recycled fabrics", text: "We turn used PET bottles into yarn for durable, water-resistant fabrics." },
 ];
 ---
 
@@ -29,14 +29,15 @@ const points = [
     <div class="relative flex flex-col gap-10 lg:flex-row lg:justify-between">
       <div class="flex max-w-[420px] flex-col gap-5">
         <h2 id="green-heading" class="text-[clamp(32px,3.4vw,48px)] leading-[1.05] font-medium tracking-[-0.035em]">
-          PereGreen.<br />We’re committed<br class="hidden md:block" /> to being green.
+          PereGreen.
+          <span class="block text-balance">Reducing&nbsp;waste across all three divisions.</span>
         </h2>
         <p class="max-w-[400px] text-[17px] leading-[1.45] tracking-[-0.005em]">
-          We hold ourselves to standards beyond legal and regulatory requirements, with a continuous improvement policy at every stage — from the materials we use to the final product.
+          From recyclable PET drinkware and organically cultivated olive groves to organic cotton and recycled fabrics, we make conscious choices about the materials we use and the products we create. Across every division, we aim to minimise waste and reduce our environmental impact.
         </p>
       </div>
 
-      <ul class="grid gap-2 sm:grid-cols-2 md:gap-4 lg:w-[760px] lg:shrink-0" role="list">
+      <ul class="grid gap-2 sm:grid-cols-2 md:gap-4 lg:w-3/5 lg:max-w-[760px] lg:shrink-0" role="list">
         {points.map((point) => (
           <li class="glass-tile flex min-h-[150px] flex-col justify-between gap-6 rounded-2xl p-5 md:min-h-[200px] md:p-7">
             <h3 class="text-[clamp(26px,2.5vw,36px)] leading-[1.1] font-medium tracking-[-0.03em]">{point.title}</h3>
@@ -46,12 +47,11 @@ const points = [
       </ul>
     </div>
 
-    <div class="relative flex items-end justify-between gap-4">
-      <div class="flex flex-wrap gap-2.5">
-        <Button href="/reusable-bottles#green" variant="light">Our sustainability approach</Button>
-        <Button href="/reusable-bottles" variant="glass">Explore reusable cups</Button>
-      </div>
-    </div>
+    <nav class="relative flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" aria-label="Product divisions">
+      <Button href="/reusable-bottles" variant="light">Cups &amp; Bottles</Button>
+      <Button href="/textiles" variant="light">Garments &amp; Textiles</Button>
+      <Button href="/liva" variant="light">LIVA Olive Oil</Button>
+    </nav>
   </div>
 </section>
 

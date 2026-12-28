@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p24" frameDuration="1/24s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)" />
+    <asset id="r2" name="LIVA - Storyboard" start="0s" duration="40s" hasVideo="1" format="r1" videoSources="1">
+      <media-rep kind="original-media" src="file:///Users/jeffmanful/Documents/GitHub/peregrine/output/liva/LIVA-Storyboard.mp4" />
+    </asset>
+  </resources>
+  <event name="LIVA - Listing development">
+    <project name="LIVA - The finishing pour - 40s storyboard">
+      <sequence format="r1" duration="40s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+        <note>Planning only. Replace each shot card with approved motion footage. Add sound and titles separately.</note>
+        <spine>
+          <asset-clip ref="r2" name="01  The opening" offset="0s" start="0s" duration="7s" format="r1">
+            <note>Either seven-second preview fits here. The Pour leads with food. The Bottle leads with the gold leaf on the label.  /  Opening options 01 and 02  /  Pour and plucked strings</note>
+            <marker start="0s" duration="1/24s" value="Organic Extra Virgin Olive Oil" note="Choose The Pour or The Bottle. Both finish on the pack.  /  Pour and plucked strings" />
+          </asset-clip>
+          <asset-clip ref="r2" name="02  The grove" offset="7s" start="7s" duration="4s" format="r1">
+            <note>Match the branch shadow on the wall to real foliage. Use footage from the grower or a close-up of the origin on the bottle.  /  Grower footage or label detail  /  Let a little wind into the mix</note>
+            <marker start="7s" duration="1/24s" value="Kalamata, Greece" note="Match the leaf shadow to the grove or the origin on the label.  /  Let a little wind into the mix" />
+          </asset-clip>
+          <asset-clip ref="r2" name="03  The fruit" offset="11s" start="11s" duration="3s" format="r1">
+            <note>Follow one olive from the branch to a wooden bowl. Let the sound of the fruit carry the cut.  /  Fruit and lighting reference  /  A soft tap on wood</note>
+            <marker start="11s" duration="1/24s" value="Early-harvest Koroneiki olives" note="Cut from one olive on the branch to a bowl of fruit.  /  A soft tap on wood" />
+          </asset-clip>
+          <asset-clip ref="r2" name="04  The flavour" offset="14s" start="14s" duration="4s" format="r1">
+            <note>Cut from the round olive to a ring of oil spreading in a shallow dish. Catch the light along the edge of the ripple.  /  FLORA  /  Olive Oil Spill  /  A thin stream of oil</note>
+            <marker start="14s" duration="1/24s" value="Robust, with a peppery finish" note="Follow a ring of oil as it spreads in a shallow dish.  /  A thin stream of oil" />
+          </asset-clip>
+          <asset-clip ref="r2" name="05  The lot number" offset="18s" start="18s" duration="2s" format="r1">
+            <note>Turn the bottle to the LOT line. Keep the number still and large. Crop tightly enough to leave the QR code and web address out.  /  UK back label  /  example lot  /  Soft turn of glass on stone</note>
+            <marker start="18s" duration="1/24s" value="Printed lot only" note="Turn to the LOT line. Hold on L110826-1.  /  Soft turn of glass on stone" />
+          </asset-clip>
+          <asset-clip ref="r2" name="06  Batch lookup" offset="20s" start="20s" duration="4s" format="r1">
+            <note>Match the printed code to the lookup field. Show the completed number, then the product name and matching batch. Stop at the result header.  /  Lookup layout  /  editorial reference  /  A soft tap as the result appears</note>
+            <marker start="20s" duration="1/24s" value="Traceable by batch number" note="Match the number in the lookup field and the result header.  /  A soft tap as the result appears" />
+          </asset-clip>
+          <asset-clip ref="r2" name="07  Academic research" offset="24s" start="24s" duration="4s" format="r1">
+            <note>Hold one statement for four seconds. On Amazon, use the bottle and a plain-text study credit. For the brand film, bring both cleared marks in together.  /  Katsa et al.  /  2024  /  Keep the music steady</note>
+            <marker start="24s" duration="1/24s" value="LIVA Groves supplied oil for university research." note="Hold one research credit. Show approved logos together in the brand cut.  /  Keep the music steady" />
+          </asset-clip>
+          <asset-clip ref="r2" name="08  The first dip" offset="28s" start="28s" duration="4s" format="r1">
+            <note>Tear the crust. Lift the bread and hold until one drop falls into the dish. Let the drop take us back to the table.  /  FLORA  /  Oil Drop Lift  /  Crust breaking, then a drop</note>
+            <marker start="28s" duration="1/24s" value="Dip warm bread" note="Tear the bread, dip once and catch the falling drop.  /  Crust breaking, then a drop" />
+          </asset-clip>
+          <asset-clip ref="r2" name="09  A warm dish" offset="32s" start="32s" duration="4s" format="r1">
+            <note>Add a thin ribbon of oil off the heat. Show the whole dish once, then set the bottle down on the same stone surface.  /  New shot  /  table and light reference  /  A spoon against the bowl</note>
+            <marker start="32s" duration="1/24s" value="Finish warm butter beans" note="Drizzle over warm beans with lemon and herbs.  /  A spoon against the bowl" />
+          </asset-clip>
+          <asset-clip ref="r2" name="10  The closing frame" offset="36s" start="36s" duration="4s" format="r1">
+            <note>Keep the real label, cap and base in focus. Leave the last three seconds still.  /  Closing composition reference  /  Let the last chord decay</note>
+            <marker start="36s" duration="1/24s" value="LIVA Groves  /  Organic extra virgin olive oil  /  500 ml  ·  Product of Greece" note="Hold the bottle in side light with the size and origin.  /  Let the last chord decay" />
+          </asset-clip>
+        </spine>
+      </sequence>
+    </project>
+  </event>
+</fcpxml>

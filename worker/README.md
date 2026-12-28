@@ -7,7 +7,7 @@ The Astro website stays on Vercel. A separate Cloudflare Worker serves the API, 
 1. Copy `worker/.dev.vars.example` to `worker/.dev.vars` and set a long password and a random session secret of at least 32 characters. Never use the test credentials in production.
 2. Run `pnpm certificates:migrate:local`.
 3. Run `pnpm certificates:dev` in one terminal and `pnpm dev` in another.
-4. Open `/admin` and `/certificates` on the Astro server. Development defaults to the API at `http://localhost:8787`.
+4. Set `PUBLIC_CERTIFICATES_API_URL=http://localhost:8787` in the site’s `.env` to use the local Worker for both `/admin` and public lookups. Without an override, development uses the local Worker for administration and the published Worker for public certificate lookups.
 
 The local D1/R2 emulator persists in `.wrangler` and does not create cloud resources.
 

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
 import Button from "../components/Button.astro";
+import PillLink from "../components/PillLink.astro";
 import SiteFooter from "../components/home/SiteFooter.astro";
 import BatchCertificateLookup from "../components/BatchCertificateLookup.astro";
 
@@ -9,15 +10,11 @@ const amazonUrl = "https://www.amazon.co.uk/dp/B0GQWBKKBR";
 const wholesaleUrl = "mailto:info@peregrinecreativegroup.com?subject=LIVA%20wholesale%20enquiry";
 const specSheetUrl = "mailto:info@peregrinecreativegroup.com?subject=LIVA%20spec%20sheet";
 
-const spec = [
-  { label: "Cultivar", value: "Koroneiki, early harvest" },
-  { label: "Origin", value: "Kalamata, Greece (PDO)" },
-  { label: "Extraction", value: "Mechanical, cold pressed at low temperature" },
-  { label: "Polyphenols", value: "1,300+ mg/kg, lab tested every batch" },
+const highlights = [
+  { label: "Polyphenols", value: "1,300+ mg/kg" },
   { label: "Acidity", value: "<0.3%" },
-  { label: "Certification", value: "Organic, BIOHELLAS GR-BIO-03; organoleptic analysis" },
-  { label: "Health claim", value: "Qualifies under EU Regulation 432/2012" },
-  { label: "Format", value: "500ml glass bottle" },
+  { label: "Olive variety", value: "Koroneiki" },
+  { label: "Origin", value: "Kalamata, Greece" },
 ];
 
 const customers = [
@@ -34,13 +31,6 @@ const customers = [
     copy: "Consistent, documented polyphenol levels, with independent lab results for every batch.",
   },
 ];
-
-const supplyChain = [
-  { title: "Direct sourcing", copy: "A direct relationship with the grower in Kalamata." },
-  { title: "Lab tested", copy: "Independent testing on every batch shipped." },
-  { title: "Traceable", copy: "Certified and documented from tree to bottle." },
-  { title: "UK fulfilment", copy: "Wholesale direct, and retail via Amazon UK." },
-];
 ---
 
 <BaseLayout
@@ -54,48 +44,59 @@ const supplyChain = [
   <main>
     <!-- Hero -->
     <section class="p-2 md:p-3" aria-label="Hero">
-      <div class="relative flex min-h-[max(600px,calc(100svh-16px))] w-full flex-col overflow-hidden rounded-xl bg-[#1b1d16] text-white md:min-h-[max(680px,calc(100svh-24px))]">
-        <img src="/liva/liva-hero.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" width="1536" height="1024" loading="eager" />
-        <div class="absolute inset-0 bg-[rgb(10_12_6/0.55)]"></div>
-
-        <div class="relative flex w-full flex-1 flex-col justify-end px-3 pt-32 pb-6 md:px-7 md:pb-9">
-          <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
-            <h1 class="hero-enter max-w-[380px] text-[49px] leading-[1.02] tracking-[-0.035em] text-balance" data-hero-enter data-hero-delay="0">
-              LIVA organic extra virgin olive oil.
-            </h1>
-            <div class="hero-enter max-w-[380px] flex-[0_1_380px]" data-hero-enter data-hero-delay="0.15">
-              <p class="text-lg leading-normal text-[#e8e8e4]">
-                Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish.
-              </p>
-              <div class="mt-7 flex flex-wrap gap-3">
-                <Button href={amazonUrl} variant="light" external>Buy on Amazon</Button>
-                <Button href={wholesaleUrl} variant="glass">Wholesale enquiries</Button>
-                <Button href="#batch-certificate" variant="glass">Find your batch certificate</Button>
-              </div>
-            </div>
+      <div class="liva-hero relative isolate flex flex-col overflow-hidden rounded-xl bg-[#454637] text-white">
+        <div class="liva-scene">
+          <img
+            src="/liva/liva-stone.webp"
+            alt="LIVA organic extra virgin olive oil, 500 ml"
+            width="2560"
+            height="1441"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="liva-copy px-5 pb-9">
+          <h1 class="hero-enter text-[clamp(32px,5vw,49px)] leading-[1.02] tracking-[-0.035em]" data-hero-enter data-hero-delay="0">
+            LIVA organic<br />extra virgin olive oil.
+          </h1>
+          <div class="hero-enter mt-7 max-w-[380px]" data-hero-enter data-hero-delay="0.15">
+            <p class="text-lg leading-normal">
+              Early-harvest olive oil from Kalamata, Greece, with a robust flavour and peppery finish.
+            </p>
+            <Button href={amazonUrl} variant="light" external class="mt-7">Buy on Amazon</Button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Spec sheet -->
-    <section id="spec" class="scroll-mt-24 px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="spec-heading">
-      <div class="mx-auto grid max-w-[1328px] items-start gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_50%]">
-        <div class="min-w-0 bg-stone">
-          <img src="/liva/oil-bottle.webp" alt="LIVA organic extra virgin olive oil, 500ml bottle" class="block aspect-square w-full object-cover" width="1024" height="1024" loading="lazy" decoding="async" />
-        </div>
-        <div class="min-w-0">
-          <h2 id="spec-heading" class="mb-3 text-liva-section text-balance">LIVA Groves Organic Extra Virgin Olive Oil</h2>
-          <p class="mb-10 text-lg leading-normal text-muted">Gold Award, Olympia Awards 2025, for sensory quality and production excellence.</p>
-          <dl class="grid grid-cols-[minmax(120px,1fr)_2fr] border-t border-stone-line">
-            {spec.map((row) => (
-              <>
-                <dt class="border-b border-stone-line py-4 pr-4 text-[15px] text-subtle">{row.label}</dt>
-                <dd class="border-b border-stone-line py-4 text-base">{row.value}</dd>
-              </>
+    <!-- Product highlights -->
+    <section id="spec" class="scroll-mt-24 px-5 pt-11 md:px-10 md:pt-20 lg:px-14 lg:pt-26" aria-labelledby="spec-heading">
+      <div class="mx-auto grid max-w-[1328px] items-start gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_50%]">
+        <img
+          src="/liva/liva-foil.webp"
+          alt="Close-up of the LIVA label with three award seals and a gold olive branch"
+          class="block h-auto w-full max-w-[480px] justify-self-center rounded-xl lg:max-w-[min(384px,calc(80svh-96px))]"
+          width="1200"
+          height="1500"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="min-w-0 pb-12 md:pb-20 lg:pt-6 lg:pb-32">
+          <h2 id="spec-heading" class="mb-3 text-[28px] leading-tight tracking-[-0.04em] lg:text-3xl">
+            LIVA Groves Organic Extra Virgin Olive Oil
+          </h2>
+          <p class="text-[17px] leading-tight text-muted lg:text-lg lg:leading-tight">
+            Gold Award, Olympia Awards 2025, for sensory quality and production excellence.
+          </p>
+          <dl class="my-7 grid grid-cols-2 gap-x-5 lg:my-8 lg:gap-x-10">
+            {highlights.map(({ label, value }) => (
+              <div class="min-h-24 border-t border-stone-line pt-4 lg:min-h-31 lg:pt-6">
+                <dt class="mb-1.5 text-sm text-subtle lg:mb-2 lg:text-[15px]">{label}</dt>
+                <dd class="text-[19px] leading-tight tracking-[-0.04em] md:text-2xl xl:text-3xl">{value}</dd>
+              </div>
             ))}
           </dl>
-          <Button href={specSheetUrl} variant="dark" class="mt-8">Request the full spec sheet</Button>
+          <PillLink href={specSheetUrl} dot="ink">Request the full spec sheet</PillLink>
         </div>
       </div>
     </section>
@@ -124,36 +125,17 @@ const supplyChain = [
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-
-    <!-- Supply chain -->
-    <section class="px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="chain-heading">
-      <div class="mx-auto max-w-[1328px]">
-        <div class="mb-14 flex flex-wrap gap-x-16 gap-y-8">
-          <h2 id="chain-heading" class="max-w-[447px] flex-[1_1_420px] text-liva-section">One supply chain, from<br /> Kalamata to the UK</h2>
-          <p class="max-w-[32em] flex-[1_1_420px] self-end text-lg leading-[1.55] text-muted">
-            Peregrine manages sourcing, quality assurance and UK distribution, so stock stays consistent and every bottle is accounted for.
-          </p>
-        </div>
-        <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" role="list">
-          {supplyChain.map((step) => (
-            <li class="border-t border-ink pt-5">
-              <h3 class="mb-2.5 text-xl font-medium">{step.title}</h3>
-              <p class="text-base leading-normal text-subtle">{step.copy}</p>
-            </li>
-          ))}
-        </ol>
+        <Button href={wholesaleUrl} variant="outline" class="mt-8">Wholesale enquiries</Button>
       </div>
     </section>
 
     <!-- Closing: buy a bottle -->
-    <section class="px-5 pb-20 md:px-10 md:pb-28 lg:px-14 lg:pb-36" aria-labelledby="consumer-heading">
-      <div class="mx-auto flex max-w-[1328px] flex-wrap bg-stone">
+    <section class="px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="consumer-heading">
+      <div class="mx-auto flex max-w-[1328px] flex-wrap">
         <img
           src="/liva/liva-pour.webp"
           alt="LIVA olive oil poured over a Greek salad with feta and tomatoes"
-          class="block aspect-square max-h-[680px] w-full min-w-0 flex-[1_1_520px] object-cover"
+          class="block aspect-square max-h-[680px] w-full min-w-0 flex-[1_1_520px] rounded-xl object-cover"
           width="1025"
           height="1040"
           loading="lazy"
@@ -195,6 +177,63 @@ const supplyChain = [
 </script>
 
 <style>
+  .liva-scene {
+    position: relative;
+    height: clamp(360px, 56svh, 560px);
+  }
+
+  .liva-scene img {
+    object-position: 88% center;
+  }
+
+  .liva-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgb(16 18 10 / 65%), transparent 25%, transparent 82%, #454637);
+  }
+
+  @media (min-width: 768px) {
+    .liva-hero {
+      min-height: max(620px, 100svh - 24px, 46vw);
+      justify-content: flex-end;
+    }
+
+    .liva-scene {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      height: auto;
+      overflow: hidden;
+    }
+
+    .liva-scene img {
+      /* Keep the bottle at three quarters of the hero across aspect ratios. */
+      position: absolute;
+      left: 74.5%;
+      width: auto;
+      max-width: none;
+      transform: translateX(-68%);
+      mask-image: linear-gradient(to right, transparent, black 24%);
+    }
+
+    .liva-scene::after {
+      background:
+        linear-gradient(to bottom, rgb(14 16 9 / 64%), transparent 28%),
+        linear-gradient(to right, rgb(14 16 9 / 55%) 12%, transparent 70%);
+    }
+
+    .liva-copy {
+      padding: 112px 5.55% clamp(36px, 6svh, 76px);
+    }
+  }
+
+  @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+    .liva-scene img {
+      left: 79%;
+    }
+  }
+
   .hero-enter {
     opacity: 0;
     transform: translateY(28px);
