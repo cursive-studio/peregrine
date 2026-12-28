@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+
+const features = [
+  {
+    title: "Recyclable PET",
+    image: "/bottles/factory.webp",
+    alt: "Clear PET bottles on the production line",
+    paragraphs: [
+      "Our reusable cups and refillable bottles are made from fully recyclable PET. They replace single-use drinkware, and we work to reduce waste at each step of production.",
+      "We’re exploring biodegradable cups and straws next.",
+    ],
+    label: "Cups & Bottles",
+    href: "/reusable-bottles",
+  },
+  {
+    title: "Organic cotton and recycled fabrics",
+    image: "/textiles/textiles-spools.webp",
+    alt: "Spools of black and natural yarn in the textile workshop",
+    paragraphs: [
+      "We use organically grown cotton in selected garments and textiles.",
+      "For durable, water-resistant fabrics, we turn used PET bottles into yarn.",
+    ],
+    label: "Garments & Textiles",
+    href: "/textiles",
+  },
+  {
+    title: "Organic olive groves",
+    image: "/liva/olive-tree.jpg",
+    alt: "Picking olives by hand in the grove",
+    paragraphs: [
+      "We grow Koroneiki olives in organic groves in the Kalamata region of Greece. We harvest them early to make LIVA’s organic extra virgin olive oil.",
+    ],
+    label: "Discover LIVA",
+    href: "/liva",
+  },
+];
+---
+
+<BaseLayout
+  title="PereGreen | Sustainability at Peregrine Creative Group"
+  description="How Peregrine reduces waste through reusable PET drinkware, organic cotton, recycled fabrics and LIVA’s organic olive groves."
+  image="/videos/peregreen-meadow-poster.jpg"
+  imageAlt="Wind turbines beyond a wildflower meadow"
+>
+  <Navbar variant="inset" />
+  <main class="bg-white text-charcoal">
+    <section class="p-2 md:p-3" aria-labelledby="green-heading">
+      <div class="relative isolate overflow-hidden rounded-xl bg-forest text-white">
+        <video
+          class="absolute inset-0 -z-20 h-full w-full object-cover"
+          poster="/videos/peregreen-meadow-poster.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          aria-hidden="true"
+          data-green-video
+        >
+          <source src="/videos/peregreen-meadow-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+          <source src="/videos/peregreen-meadow-1080.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 -z-10 bg-linear-to-b from-black/55 via-black/5 via-30% to-black/80"></div>
+        <div class="mx-auto flex min-h-[536px] max-w-[1440px] flex-col justify-end gap-4 px-3 pb-6 md:min-h-[652px] md:flex-row md:items-end md:justify-between md:px-7 md:pb-9">
+          <h1 id="green-heading" class="text-[clamp(44px,5.6vw,80px)] leading-[1.05] tracking-[-0.035em]">
+            Pere<span class="text-lime">Green</span>
+          </h1>
+          <p class="text-xl leading-[1.12] tracking-[-0.03em] md:mb-3 md:text-[26px]">
+            Reducing waste across<br />all three divisions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-[1440px] px-5 md:px-12">
+      <section class="grid gap-5 py-10 md:grid-cols-3 md:gap-8 md:py-16">
+        <h2 class="text-[15px] md:pt-1">Our approach</h2>
+        <p class="max-w-[760px] text-[21px] leading-[1.17] tracking-[-0.035em] md:col-span-2 md:text-3xl md:leading-[1.17]">
+          We look at what goes into each product, how often it can be used and what happens to the materials afterwards.
+        </p>
+      </section>
+
+      {features.map((feature, index) => (
+        <section class="grid items-center gap-6 pt-5 pb-10 md:grid-cols-2 md:gap-8 md:py-8">
+          <img
+            class:list={["aspect-[656/472] w-full rounded-[14px] object-cover", index % 2 === 1 && "md:order-last"]}
+            src={feature.image}
+            alt={feature.alt}
+            loading="lazy"
+          />
+          <div class:list={[index % 2 === 0 && "lg:pl-12 xl:pl-16"]}>
+            <h2 class="text-[clamp(26px,2.5vw,36px)] leading-[1.06] tracking-[-0.03em]">{feature.title}</h2>
+            <div class="mt-4 max-w-[485px] space-y-4 leading-[1.45] tracking-[-0.01em] text-muted md:mt-5 md:text-[17px]">
+              {feature.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            <Button href={feature.href} variant="dark" class="mt-7 md:mt-10">{feature.label}</Button>
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../scripts/green-video";
+</script>
