@@ -1,5 +1,6 @@
 # build output
 dist/
+output/
 
 # generated types
 .astro/
@@ -19,7 +20,6 @@ pnpm-debug.log*
 .env.local
 .dev.vars
 .wrangler/
-output/playwright/
 .playwright-cli/
 
 # macOS-specific files

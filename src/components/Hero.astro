@@ -1,22 +1,23 @@
 <section class="p-2 md:p-3" aria-label="Hero">
   <div class="relative flex min-h-[max(600px,calc(100svh-16px))] w-full flex-col overflow-hidden rounded-xl bg-[#2a2824] text-white md:min-h-[max(680px,calc(100svh-24px))]">
-    <video
-      class="hero-video absolute inset-0 h-full w-full object-cover"
-      poster="/videos/hero-sectors-poster.jpg"
-      muted
-      loop
-      playsinline
-      preload="auto"
-      disablepictureinpicture
-      aria-hidden="true"
-      data-hero-video
-    >
-      <source src="/videos/hero-sectors-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-      <source src="/videos/hero-sectors-1080.mp4" type="video/mp4" />
-    </video>
-    <div class="absolute inset-0 bg-[rgb(21_21_19/0.34)]"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(to_top_right,rgb(21_21_19/0.85),rgb(21_21_19/0.3)_50%,transparent_75%)]"></div>
-    <div class="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(to_bottom,rgb(21_21_19/0.35),transparent)]"></div>
+    <!-- Photo by Anthony Roberts, https://unsplash.com/photos/a-person-working-on-a-machine--OI61ziuAh0 -->
+    <picture class="absolute inset-0">
+      <source
+        media="(max-width: 767px) and (max-aspect-ratio: 2/3)"
+        srcset="/images/hero-screen-printing-mobile.webp"
+        width="1200"
+        height="1800"
+      />
+      <img
+        src="/images/hero-screen-printing.webp"
+        alt=""
+        width="2700"
+        height="1800"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[47%_50%] md:object-[50%_30%]"
+      />
+    </picture>
+    <div class="hero-shade absolute inset-0"></div>
 
     <div class="relative flex flex-1 flex-col justify-end px-3 pt-32 pb-6 md:px-7 md:pb-9">
       <h1 class="hero-enter text-[clamp(40px,3.9vw,56px)] leading-[1.02] font-normal tracking-[-0.035em]" data-hero-enter data-hero-delay="0">
@@ -43,19 +44,21 @@
 
     animate(element, { opacity: [0, 1], y: [20, 0] }, { duration: 0.8, delay, ease: entryEase });
   });
-
-  const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
-
-  if (video && !prefersReducedMotion) {
-    video.play().catch(() => {});
-  }
 </script>
 
 <style>
-  .hero-video {
-    filter: blur(4px);
-    /* Overscale slightly so the blurred edges never reveal the frame */
-    transform: scale(1.02);
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, rgb(10 12 10 / 75%), rgb(10 12 10 / 61.5%) 44px, rgb(10 12 10 / 15%) 122px, transparent 200px),
+      linear-gradient(to top, rgb(10 12 10 / 61%) 4%, transparent 38%);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-shade {
+      background:
+        linear-gradient(to bottom, rgb(10 12 10 / 75%), rgb(10 12 10 / 63%) 46px, rgb(10 12 10 / 15%) 130px, transparent 218px),
+        radial-gradient(ellipse 70% 58% at 8% 107%, rgb(10 12 10 / 61%) 25%, transparent 95%);
+    }
   }
 
   .hero-enter {
