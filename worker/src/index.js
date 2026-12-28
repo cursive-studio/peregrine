@@ -6,7 +6,7 @@ const encoder = new TextEncoder();
 export function normalizeBatch(value) {
   const batch = String(value ?? '').trim().toUpperCase();
   if (!/^[A-Z0-9][A-Z0-9 /_.-]{0,79}$/.test(batch)) {
-    throw new HttpError(400, 'Enter a batch number using letters, numbers, spaces, /, _, . or -.');
+    throw new HttpError(400, 'Enter a lot number using letters, numbers, spaces, /, _, . or -.');
   }
   return batch;
 }
@@ -62,7 +62,7 @@ async function route(request, env) {
   if (path === '/lookup' && request.method === 'GET') {
     const batch = normalizeBatch(url.searchParams.get('batch'));
     const row = await env.DB.prepare('SELECT batch_number, product_name, updated_at FROM batches WHERE batch_number = ? AND published = 1').bind(batch).first();
-    if (!row) throw new HttpError(404, 'No certificate found for this batch. Check the number on your bottle and try again.');
+    if (!row) throw new HttpError(404, 'We couldn’t find a certificate for this lot number. Check the number printed on your bottle and try again.');
     return json(row);
   }
   if (path === '/certificate' && request.method === 'GET') {
@@ -96,7 +96,7 @@ async function route(request, env) {
       const existing = id ? await env.DB.prepare('SELECT * FROM batches WHERE id = ?').bind(id).first() : null;
       if (id && !existing) throw new HttpError(404, 'Batch no longer exists.');
       const duplicate = await env.DB.prepare('SELECT id FROM batches WHERE batch_number = ?').bind(batch).first();
-      if (duplicate && duplicate.id !== id) throw new HttpError(409, 'This batch number already exists. Edit the existing batch instead.');
+      if (duplicate && duplicate.id !== id) throw new HttpError(409, 'This lot number already exists. Edit the existing batch instead.');
       const certificate = form.get('certificate');
       let key = existing?.certificate_key;
       let name = existing?.certificate_name;
@@ -121,7 +121,7 @@ async function route(request, env) {
           .bind(recordId, batch, product, key, name, form.get('published') === 'true' ? 1 : 0, existing?.created_at ?? now, now).run();
       } catch (error) {
         if (hasFile) await env.CERTIFICATES.delete(key);
-        if (String(error).includes('UNIQUE')) throw new HttpError(409, 'This batch number already exists.');
+        if (String(error).includes('UNIQUE')) throw new HttpError(409, 'This lot number already exists.');
         throw error;
       }
       // Retire replaced files after the record points to the new certificate.
