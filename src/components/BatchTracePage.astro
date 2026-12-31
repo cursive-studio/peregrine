@@ -5,7 +5,7 @@ import Navbar from './Navbar.astro';
 ---
 <BaseLayout title="Lot Certificates | LIVA Olive Oil" description="Find the certificate for your LIVA olive oil using the lot number on your bottle.">
   <Navbar variant="solid" />
-  <main class="min-h-[80svh] bg-stone px-5 pt-36 pb-20 md:px-10 md:pt-40 md:pb-28 lg:px-14 lg:pb-36">
+  <main class="trace-page min-h-[80svh] bg-stone px-5 pt-36 pb-20 md:px-10 md:pt-40 md:pb-28 lg:px-14 lg:pb-36">
     <div class="mx-auto max-w-[1328px]">
       <BatchCertificateLookup standalone>
         <div slot="intro">
@@ -14,7 +14,52 @@ import Navbar from './Navbar.astro';
           <p class="max-w-lg text-lg muted">Enter the lot number printed on your bottle to view its certificate.</p>
         </div>
         <p slot="help" class="mt-8 text-sm muted">Need help? <a href="mailto:info@peregrinecreativegroup.com" class="underline">Contact Peregrine</a></p>
+        <a slot="result-brand" data-result-brand href="/liva" aria-label="LIVA Organic Extra Virgin Olive Oil" class="mx-auto mb-6 flex w-fit flex-col items-center gap-2 text-sm lg:mb-8 lg:text-base">
+          <span class="flex items-center gap-[18px] lg:gap-6">
+            <span class="h-px w-14 bg-[#c6b07c] lg:w-25"></span>
+            <span class="liva-logo"></span>
+            <span class="h-px w-14 bg-[#c6b07c] lg:w-25"></span>
+          </span>
+          Organic Extra Virgin Olive Oil
+        </a>
+        <footer slot="result-support" class="mt-10 flex items-center justify-between border-t border-stone-line pt-4 lg:mt-14">
+          <a href="/" class="flex min-h-11 items-center gap-2">
+            <img src="/peregrine-logo.png" alt="" class="size-5 object-contain lg:size-[23px]" />
+            <span>Peregrine<span class="hidden sm:inline"> Creative Group</span></span>
+          </a>
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="hidden sm:inline">Need help?</span>
+            <a href="mailto:info@peregrinecreativegroup.com" class="flex min-h-11 items-center gap-1.5 font-medium">
+              Contact us <img src="/liva/analysis/external-link.svg" alt="" />
+            </a>
+          </div>
+        </footer>
       </BatchCertificateLookup>
     </div>
   </main>
 </BaseLayout>
+
+<style>
+  .liva-logo {
+    width: 120px;
+    height: 53.47px;
+    background: linear-gradient(90deg, #202419 72.9%, #925400 73%, #995500);
+    mask: url('/liva/analysis/logotype.png') center / contain no-repeat luminance;
+  }
+
+  /* Only the standalone result uses the compact LIVA header and support links. */
+  .trace-page:has(:global(#lookup-result:not([hidden]))) {
+    background: white;
+    padding-block: 24px 16px;
+  }
+
+  :global(body:has(.trace-page #lookup-result:not([hidden])) > :is(#site-header, #contact)) {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .trace-page:has(:global(#lookup-result:not([hidden]))) {
+      padding-block: 40px 20px;
+    }
+  }
+</style>

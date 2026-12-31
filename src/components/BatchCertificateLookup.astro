@@ -27,28 +27,35 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
     </div>
   </div>
 
-  <BatchAnalysis />
-  <div id="lookup-result" hidden class="text-ink-soft">
-    <div class="mb-10 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:mb-14">
-      <Heading id="result-heading" tabindex="-1" class="scroll-mt-28 text-liva-section"></Heading>
+  <BatchAnalysis standalone={Astro.props.standalone} />
+  <div id="lookup-result" hidden class="text-ink-soft" data-standalone={Astro.props.standalone}>
+    <slot name="result-brand" />
+    <div class:list={["mb-10 flex flex-col gap-3 lg:mb-14", Astro.props.standalone
+      ? "items-center lg:gap-4"
+      : "items-start sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"]}>
+      <Heading id="result-heading" tabindex="-1" class="scroll-mt-28 text-liva-section">Your lot analysis</Heading>
       <p class="flex min-w-0 items-center gap-3 text-subtle">
         <span class="shrink-0">Lot number</span>
         <span class="h-4 w-px shrink-0 bg-stone-line"></span>
         <strong id="result-batch" class="font-medium wrap-anywhere text-ink-soft"></strong>
       </p>
     </div>
-    <div id="result-body" class="grid grid-cols-1 gap-x-5 gap-y-7 data-analysis:grid-cols-[118px_minmax(0,1fr)] lg:gap-x-20 lg:data-analysis:grid-cols-[minmax(0,1fr)_50%] lg:data-analysis:grid-rows-[auto_1fr_auto]">
+    <div class="grid grid-cols-[118px_minmax(0,1fr)] gap-x-5 gap-y-7 lg:grid-cols-[minmax(0,1fr)_50%] lg:grid-rows-[auto_1fr_auto] lg:gap-x-20">
       <div id="certificate-preview" class="contents"></div>
-      <div class="col-span-full flex flex-col gap-3 sm:flex-row lg:col-span-1 lg:col-end-[-1]">
+      <div class="col-span-full flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-1 lg:col-end-[-1]">
         <Button id="result-link" href="#" download>
           <img src="/liva/analysis/download.svg" alt="" />
           <span id="download-label">Download PDF</span>
+        </Button>
+        <Button id="request-report" href="#" hidden>
+          Request certificate <img src="/liva/analysis/external-link.svg" class="invert" alt="" />
         </Button>
         <Button id="trace-again" variant="outline" class="cursor-pointer bg-white">
           Trace another bottle <img src="/liva/analysis/arrow-right.svg" alt="" />
         </Button>
       </div>
     </div>
+    <slot name="result-support" />
   </div>
 </div>
 
@@ -60,19 +67,20 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
 </style>
 
 <script>
+  import { certificateView } from '../lib/batch-analysis';
   import { CertificateError, lookupBase, lookupBatch } from '../lib/certificate-api';
 
   document.querySelectorAll<HTMLElement>('[data-batch-lookup]').forEach(root => {
     const entry = root.querySelector<HTMLElement>('#lookup-entry')!;
     const heading = root.querySelector<HTMLElement>('#result-heading')!;
-    const body = root.querySelector<HTMLElement>('#result-body')!;
-    const analysis = root.querySelector<HTMLTemplateElement>('template[data-batch]')!;
     const form = root.querySelector<HTMLFormElement>('form')!;
     const input = root.querySelector<HTMLInputElement>('input')!;
     const button = root.querySelector<HTMLButtonElement>('button')!;
     const message = root.querySelector<HTMLElement>('#lookup-message')!;
     const result = root.querySelector<HTMLElement>('#lookup-result')!;
+    const brand = root.querySelector<HTMLElement>('[data-result-brand]');
     const link = root.querySelector<HTMLAnchorElement>('#result-link')!;
+    const requestReport = root.querySelector<HTMLAnchorElement>('#request-report')!;
     const preview = root.querySelector<HTMLElement>('#certificate-preview')!;
     let requestId = 0;
     let controller: AbortController | undefined;
@@ -87,8 +95,8 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
     const clearResult = () => {
       result.hidden = true;
       entry.hidden = false;
-      body.removeAttribute('data-analysis');
       link.removeAttribute('href');
+      requestReport.removeAttribute('href');
       preview.replaceChildren();
       if (certificateUrl) URL.revokeObjectURL(certificateUrl);
       certificateUrl = undefined;
@@ -144,47 +152,53 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
         };
         const extension = extensions[file.type];
         if (!extension) throw new CertificateError('This certificate format cannot be displayed. Please contact Peregrine.');
-        // A previously published PDF can be replaced without changing the lot number.
-        let verified = false;
-        if (batch.batch_number === analysis.dataset.batch && extension === 'pdf' && crypto.subtle) {
-          const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-          if (current !== requestId) return;
-          const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-          verified = hash === analysis.dataset.sha256;
-        }
+        const view = await certificateView(batch, file);
+        if (current !== requestId) return;
 
         certificateUrl = URL.createObjectURL(file);
-        if (verified) {
-          body.setAttribute('data-analysis', '');
-          preview.append(analysis.content.cloneNode(true));
-          for (const view of preview.querySelectorAll<HTMLAnchorElement>('[data-view-certificate]')) {
-            view.href = certificateUrl;
-          }
-        } else if (extension === 'pdf') {
+        const summary = root.querySelector<HTMLTemplateElement>(`template[data-summary="${view.summary}"]`)!;
+        const documentPanel = root.querySelector<HTMLTemplateElement>(`template[data-document="${view.document}"]`)!;
+        preview.append(summary.content.cloneNode(true), documentPanel.content.cloneNode(true));
+        const product = preview.querySelector<HTMLElement>('[data-product]');
+        if (product) product.textContent = batch.product_name;
+        if (brand) brand.hidden = view.summary === 'generic';
+        for (const anchor of preview.querySelectorAll<HTMLAnchorElement>('[data-view-certificate]')) {
+          anchor.href = certificateUrl;
+        }
+        const filePreview = preview.querySelector<HTMLElement>('[data-file-preview]');
+        if (filePreview && extension === 'pdf') {
           const frame = document.createElement('iframe');
           frame.src = certificateUrl;
           frame.title = `Certificate for lot ${batch.batch_number}`;
-          frame.className = 'block h-[70svh] min-h-[420px] w-full rounded border border-neutral-200 bg-white';
-          preview.append(frame);
-        } else {
+          frame.className = 'block h-[560px] w-full rounded bg-white';
+          filePreview.append(frame);
+        } else if (filePreview) {
           const image = document.createElement('img');
           image.src = certificateUrl;
           image.alt = `Certificate for ${batch.product_name}, lot ${batch.batch_number}`;
-          image.className = 'block h-auto w-full rounded border border-neutral-200';
+          image.className = 'max-h-[160px] w-full object-contain lg:max-h-[548px]';
           await image.decode();
           if (current !== requestId) return;
-          preview.append(image);
+          filePreview.append(image);
         }
-        heading.textContent = verified ? 'Your lot analysis' : batch.product_name;
-        root.querySelector('#download-label')!.textContent = extension === 'pdf' ? 'Download PDF' : 'Download certificate';
+        root.querySelector('#download-label')!.textContent = extension === 'pdf' ? 'Download PDF' : 'Download image';
         root.querySelector('#result-batch')!.textContent = batch.batch_number;
-        link.href = certificateUrl;
-        link.download = `certificate-${batch.batch_number.replace(/[^a-z0-9-]/gi, '-')}.${extension}`;
+        const uploadedImage = preview.querySelector<HTMLAnchorElement>('[data-download-image]');
+        link.hidden = !!uploadedImage;
+        requestReport.hidden = !uploadedImage;
+        if (uploadedImage) {
+          const subject = encodeURIComponent(`Certificate of analysis for lot ${batch.batch_number}`);
+          requestReport.href = `mailto:info@peregrinecreativegroup.com?subject=${subject}`;
+        }
+        const download = uploadedImage ?? link;
+        download.href = certificateUrl;
+        download.download = `${uploadedImage ? 'image' : 'certificate'}-${batch.batch_number.replace(/[^a-z0-9-]/gi, '-')}.${extension}`;
         message.textContent = '';
         entry.hidden = true;
         result.hidden = false;
         heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (result.hasAttribute('data-standalone')) window.scrollTo({ top: 0, behavior: 'instant' });
+        else heading.scrollIntoView({ block: 'start', behavior: 'instant' });
       } catch (error) {
         if (current === requestId) {
           clearResult();

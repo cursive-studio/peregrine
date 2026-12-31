@@ -1,51 +1,85 @@
 ---
-// Keep the summary and preview paired with the exact PDF reviewed for this batch.
-const fields = [
-  { icon: 'droplet', label: 'Olive variety', value: 'Koroneiki' },
-  { icon: 'map-pin', label: 'Origin', value: 'Kalamata, Greece' },
-  { icon: 'calendar', label: 'Harvest', value: 'Oct–Nov 2025' },
-  { icon: 'clock', label: 'Analysis date', value: '5 March 2026' },
+interface Props {
+  standalone?: boolean;
+}
+
+const DocumentHeading = Astro.props.standalone ? 'h2' : 'h3';
+const panel = 'flex min-h-[158px] flex-col items-center justify-center gap-2 rounded-md bg-[#efebde] p-[11px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:min-h-[640px] lg:rounded-xl lg:bg-[#e6e5df] lg:px-6 lg:pt-6 lg:pb-4';
+
+// The lab report and the product description are separate sources. Never fill
+// missing measurements with results from a different lot.
+const origin = { icon: 'map-pin', label: 'Origin', value: 'Kalamata, Greece' };
+const summaries = [
+  {
+    kind: 'report',
+    label: 'Total polyphenols',
+    value: '1,317',
+    unit: 'mg/kg',
+    fields: [
+      { icon: 'droplet', label: 'Olive variety', value: 'Koroneiki' },
+      origin,
+      { icon: 'calendar', label: 'Harvest', value: 'Oct–Nov 2025' },
+      { icon: 'clock', label: 'Analysis date', value: '5 March 2026' },
+    ],
+  },
+  {
+    kind: 'product',
+    label: 'Olive variety',
+    value: 'Koroneiki',
+    fields: [
+      { icon: 'droplet', label: 'Product', value: 'Organic extra virgin olive oil' },
+      origin,
+      { icon: 'calendar', label: 'Harvest', value: 'Early harvest' },
+    ],
+  },
 ];
 ---
 
-<template
-  data-batch="L110226-1"
-  data-sha256="4dcbd9f613027544d04d24c3f0d4c21200c19fd0e7e0a9f529d41e8a3fd1d57e"
->
-  <div class="col-span-full lg:col-start-2 lg:row-start-1">
-    <div class="polyphenols flex min-h-[132px] flex-col justify-center gap-2 rounded-xl px-5 text-white lg:min-h-[172px] lg:px-9">
-      <p class="font-medium">Total polyphenols</p>
-      <p class="flex items-baseline gap-2 lg:gap-3 lg:text-lg">
-        <strong class="text-[52px]/[56px] font-medium lg:text-[72px]/[76px]">1,317</strong> mg/kg
-      </p>
+{summaries.map(({ kind, label, value, unit, fields }) => (
+  <template data-summary={kind}>
+    <div class="col-span-full lg:col-start-2 lg:row-start-1">
+      <div class="analysis-banner flex min-h-[132px] flex-col justify-center gap-2 rounded-xl px-5 text-white lg:min-h-[172px] lg:px-9">
+        <p class="font-medium">{label}</p>
+        <p class="flex items-baseline gap-2 lg:gap-3 lg:text-lg">
+          <strong class="text-[52px]/[56px] font-medium lg:text-[72px]/[76px]">{value}</strong> {unit}
+        </p>
+      </div>
+      <dl class="mt-4 grid grid-cols-[minmax(120px,1fr)_2fr] lg:mt-6">
+        {fields.map(({ icon, label, value }) => (
+          <>
+            <dt class="flex items-center gap-2 border-b border-stone-line text-[15px] text-subtle lg:gap-3">
+              <picture class="shrink-0">
+                <source media="(min-width: 64rem)" srcset={`/liva/analysis/${icon}.svg`} />
+                <img src={`/liva/analysis/${icon}-mobile.svg`} alt="" />
+              </picture>
+              {label}
+            </dt>
+            <dd class="border-b border-stone-line py-4">{value}</dd>
+          </>
+        ))}
+      </dl>
     </div>
-    <dl class="mt-4 grid grid-cols-[minmax(120px,1fr)_2fr] lg:mt-6">
-      {fields.map(({ icon, label, value }) => (
-        <>
-          <dt class="flex items-center gap-2 border-b border-stone-line text-[15px] text-subtle lg:gap-3">
-            <picture class="shrink-0">
-              <source media="(min-width: 64rem)" srcset={`/liva/analysis/${icon}.svg`} />
-              <img src={`/liva/analysis/${icon}-mobile.svg`} alt="" />
-            </picture>
-            {label}
-          </dt>
-          <dd class="border-b border-stone-line py-4">{value}</dd>
-        </>
-      ))}
-    </dl>
-  </div>
+  </template>
+))}
 
+<template data-summary="generic">
+  <div class="analysis-banner col-span-full flex min-h-[132px] flex-col justify-center gap-2 rounded-xl px-5 text-white lg:col-start-2 lg:row-start-1 lg:min-h-[172px] lg:px-9">
+    <p class="font-medium">Product</p>
+    <strong data-product class="max-w-sm text-3xl font-medium wrap-anywhere"></strong>
+  </div>
+</template>
+
+<template data-document="report">
   <a data-view-certificate target="_blank" rel="noopener" aria-label="View full PDF (opens in a new tab)"
-    class="flex min-h-[158px] flex-col items-center justify-center gap-2 rounded-md bg-[#efebde] p-[11px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:min-h-[640px] lg:rounded-xl lg:bg-[#e6e5df] lg:px-6 lg:pt-6 lg:pb-4">
+    class={panel}>
     <img src="/liva/analysis/C2526-00822.png" width="1061" height="1500" alt="Certificate of analysis C2526-00822"
       class="w-24 shadow-[0_1px_3px_#4032191a,0_7px_16px_#4032191f] lg:w-[388px] lg:max-h-[548px] lg:object-contain" />
     <span class="hidden min-h-11 items-center gap-2 text-sm font-medium lg:flex">
       <img src="/liva/analysis/maximize.svg" alt="" /> View full PDF
     </span>
   </a>
-
   <div class="self-center lg:col-start-2 lg:row-start-2">
-    <h3 class="text-xl font-medium lg:text-2xl">Certificate of analysis</h3>
+    <DocumentHeading class="text-xl font-medium lg:text-2xl">Certificate of analysis</DocumentHeading>
     <p class="mt-1.5 text-sm text-subtle lg:text-base">World Olive Center for Health</p>
     <p class="mt-1.5 text-sm text-subtle">No. C2526-00822</p>
     <a data-view-certificate target="_blank" rel="noopener" class="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium lg:hidden">
@@ -54,8 +88,31 @@ const fields = [
   </div>
 </template>
 
+<template data-document="screenshot">
+  <div class={panel}>
+    <img src="/liva/liva-bottle.png" width="231" height="827" alt="LIVA organic extra virgin olive oil" class="h-[136px] w-auto lg:h-[548px]" />
+  </div>
+  <div class="self-center lg:col-start-2 lg:row-start-2">
+    <DocumentHeading class="text-xl font-medium lg:text-2xl">Certificate of analysis</DocumentHeading>
+    <p class="mt-1.5 max-w-sm text-sm text-subtle lg:text-base">The lab report for this lot isn’t available online.</p>
+    <a data-download-image download class="mt-1 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
+      Download uploaded image
+    </a>
+  </div>
+</template>
+
+<template data-document="file">
+  <div data-file-preview class:list={[panel, "peer max-lg:has-[iframe]:col-span-full"]}></div>
+  <div class="self-center max-lg:peer-has-[iframe]:col-span-full lg:col-start-2 lg:row-start-2">
+    <DocumentHeading class="text-xl font-medium lg:text-2xl">Certificate of analysis</DocumentHeading>
+    <a data-view-certificate target="_blank" rel="noopener" class="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+      <img src="/liva/analysis/maximize.svg" alt="" /> View full certificate
+    </a>
+  </div>
+</template>
+
 <style>
-  .polyphenols {
+  .analysis-banner {
     --fade: 55%;
     background:
       linear-gradient(90deg, #233119, rgb(44 56 28 / 97%) 25%, rgb(44 56 28 / 85%) var(--fade), rgb(38 53 24 / 36%) 74%, rgb(21 35 14 / 12%)),
@@ -63,7 +120,7 @@ const fields = [
   }
 
   @media (min-width: 64rem) {
-    .polyphenols {
+    .analysis-banner {
       --fade: 45%;
       background-position: center, 18.75% 18.42%;
     }
