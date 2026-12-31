@@ -4,6 +4,7 @@
 .certificate-app button.primary, .certificate-app .action.primary { background: #1f1f1f; border-color: #1f1f1f; color: white; }
 .certificate-app button:not(.btn):hover, .certificate-app .action:hover { opacity: .85; }
 .certificate-app button:disabled { opacity: .5; cursor: wait; }
+#lookup-form:not([aria-busy="true"]) button:disabled { cursor: not-allowed; }
 .certificate-app label { display: block; font-size: 14px; margin-bottom: 8px; }
 .certificate-app input:not([type=checkbox]) { display: block; width: 100%; padding: 0 20px; min-height: 44px; border: 1px solid #cdcdca; border-radius: 999px; background: white; font: inherit; }
 .certificate-app :focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
