@@ -1,0 +1,90 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  productName: string;
+  highlights: { label: string; value: string }[];
+}
+
+const { productName, highlights } = Astro.props;
+const specifications = [
+  ...highlights,
+  { label: "Harvest", value: "Early, while the olives are green" },
+  { label: "Extraction", value: "Cold pressed at 23°C within hours of picking" },
+  { label: "Certification", value: "Kalamata PDO, organic (BIOHELLAS GR-BIO-03)" },
+  { label: "Testing", value: "Sensory analysis and lab testing for polyphenols" },
+  { label: "Flavour", value: "Robust with a peppery finish" },
+  { label: "Packaging", value: "500 ml dark glass bottle" },
+  { label: "Storage", value: "Keep tightly sealed in a cool, dark cupboard. Best within three months of opening." },
+];
+---
+
+<Button
+  id="view-liva-spec"
+  variant="outline"
+  aria-haspopup="dialog"
+  aria-controls="liva-spec"
+  class="cursor-pointer gap-2.5 border-ink-soft! pr-2 pl-4"
+>
+  View full product spec
+  <span class="inline-flex size-7 items-center justify-center rounded-full bg-ink-soft">
+    <img src="/liva/analysis/maximize.svg" alt="" class="size-3.5 invert" />
+  </span>
+</Button>
+
+<dialog
+  id="liva-spec"
+  aria-labelledby="liva-spec-title"
+  aria-describedby="liva-spec-product"
+  class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[640px] overflow-y-auto overscroll-contain rounded-xl bg-white text-ink-soft shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-xs"
+>
+  <div>
+    <header class="sticky top-0 flex items-start justify-between gap-3 border-b border-stone-line bg-white px-5 py-5 sm:px-9 sm:py-7">
+      <div>
+        <h2 id="liva-spec-title" class="text-2xl tracking-[-0.03em] sm:text-liva-section">Product specification</h2>
+        <p id="liva-spec-product" class="mt-1.5 text-sm text-muted sm:text-base">{productName}</p>
+      </div>
+      <form method="dialog">
+        <button
+          aria-label="Close product specification"
+          class="flex size-11 cursor-pointer items-center justify-center rounded-full bg-stone transition-colors hover:bg-stone-line focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 4l12 12M4 16 16 4" />
+          </svg>
+        </button>
+      </form>
+    </header>
+    <dl class="divide-y divide-stone-line px-5 sm:px-9">
+      {specifications.map(({ label, value }) => (
+        <div class="grid grid-cols-[35%_1fr] items-baseline gap-3 py-3 sm:grid-cols-[30%_1fr]">
+          <dt class="text-sm text-subtle sm:text-[15px]">{label}</dt>
+          <dd class="text-[15px]/snug text-pretty sm:text-base/snug">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-3 flex flex-wrap gap-1 bg-stone px-5 py-5 text-sm text-muted sm:px-9">
+      <span>Polyphenol levels vary by batch and over time.</span>
+      <a href="#batch-certificate" class="font-medium text-ink-soft underline underline-offset-4">Find your batch certificate</a>
+    </p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#liva-spec")!;
+  document.getElementById("view-liva-spec")!.addEventListener("click", () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.querySelector('a[href="#batch-certificate"]')!.addEventListener("click", () => dialog.close());
+</script>
+
+<style>
+  :global(html:has(#liva-spec[open])) {
+    overflow: hidden;
+  }
+</style>

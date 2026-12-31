@@ -1,10 +1,12 @@
+import type { PublicBatch } from './batch-analysis';
+
 const configuredBase = import.meta.env.PUBLIC_CERTIFICATES_API_URL?.replace(/\/$/, '');
 const adminBase = configuredBase || (import.meta.env.DEV ? 'http://localhost:8787' : '');
 export const lookupBase = configuredBase || 'https://peregrine-certificates.peregrine-creative-group.workers.dev';
 
 export class CertificateError extends Error {}
 
-export async function lookupBatch(batch: string, signal: AbortSignal) {
+export async function lookupBatch(batch: string, signal: AbortSignal): Promise<PublicBatch> {
   const response = await fetch(`${lookupBase}/lookup?batch=${encodeURIComponent(batch)}`, { signal });
   if (response.status === 400) {
     throw new CertificateError('Start your lot number with a letter or number. Use only letters, numbers, spaces, /, _, . or -.');

@@ -11,6 +11,14 @@ The Astro website stays on Vercel. A separate Cloudflare Worker serves the API, 
 
 The local D1/R2 emulator persists in `.wrangler` and does not create cloud resources.
 
+## Entering analysis details
+
+In `/admin`, choose **Add batch** or **Edit**. Enter the lot number, product name and certificate. Under **Analysis details**, enter any reported total polyphenols in mg/kg, analysis date, olive variety, origin, harvest period, certificate number and laboratory. These fields are optional. Enter numbers without thousands separators. Leave missing values blank. The page does not extract data from the upload.
+
+Leave **Published on customer lookup** unchecked to keep a draft. Publishing makes the file and entered details available through the lot lookup. You can edit details while keeping the existing file. Choosing a replacement clears unchanged values from the old report, so check the fields against the new file before saving. The original reviewed LIVA report can prefill the editor only when its lot and PDF match.
+
+For an existing installation, apply `0002_batch_analysis.sql` through the D1 migration command below, then deploy the Worker and finally the website. The migration adds a nullable column and leaves existing files and publication status intact.
+
 ## Cloudflare setup
 
 Run these commands from the repository root after signing in with `pnpm exec wrangler login`:

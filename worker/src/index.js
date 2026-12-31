@@ -1,4 +1,6 @@
 import { certificateFormat, certificateTypes } from './certificate-format.js';
+import { analysisFields, analysisTextLimit } from '../../src/lib/analysis-fields.ts';
+import { matchesFile, reviewedReport } from '../../src/lib/reviewed-report.ts';
 
 const MAX_FILE = 10 * 1024 * 1024;
 const encoder = new TextEncoder();
@@ -13,6 +15,44 @@ export function normalizeBatch(value) {
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
+}
+
+function withAnalysis({ analysis_json, ...batch }) {
+  return { ...batch, analysis: analysis_json ? JSON.parse(analysis_json) : null };
+}
+
+function readAnalysis(form, previous) {
+  // Omitted fields survive metadata-only edits. An empty field explicitly clears it.
+  if (!analysisFields.some(({ name }) => form.has(name))) return previous ?? null;
+  const details = previous ? JSON.parse(previous) : {};
+  for (const { name, label, type } of analysisFields) {
+    if (!form.has(name)) continue;
+    const raw = form.get(name);
+    if (typeof raw !== 'string') throw new HttpError(400, `Invalid value for ${label}.`);
+    const value = raw.trim();
+    if (!value) {
+      delete details[name];
+      continue;
+    }
+    if (type === 'number') {
+      const level = Number(value);
+      if (!Number.isFinite(level) || level < 0 || level > 1000000 || !/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) {
+        throw new HttpError(400, 'Enter total polyphenols in mg/kg as a number between 0 and 1,000,000.');
+      }
+      details[name] = level;
+    } else if (type === 'date') {
+      const date = new Date(value);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+        throw new HttpError(400, 'Enter a valid analysis date.');
+      }
+      details[name] = value;
+    } else {
+      if (value.length > analysisTextLimit) throw new HttpError(400, `${label} must be ${analysisTextLimit} characters or fewer.`);
+      details[name] = value;
+    }
+  }
+  // An explicitly empty object suppresses the legacy report fallback.
+  return JSON.stringify(details);
 }
 
 const json = (data, status = 200) => Response.json(data, { status });
@@ -61,14 +101,17 @@ async function route(request, env) {
   }
   if (path === '/lookup' && request.method === 'GET') {
     const batch = normalizeBatch(url.searchParams.get('batch'));
-    const row = await env.DB.prepare('SELECT batch_number, product_name, updated_at FROM batches WHERE batch_number = ? AND published = 1').bind(batch).first();
+    const row = await env.DB.prepare('SELECT batch_number, product_name, updated_at, analysis_json FROM batches WHERE batch_number = ? AND published = 1').bind(batch).first();
     if (!row) throw new HttpError(404, 'We couldn’t find a certificate for this lot number. Check the number printed on your bottle and try again.');
-    return json(row);
+    return json(withAnalysis(row));
   }
   if (path === '/certificate' && request.method === 'GET') {
     const batch = normalizeBatch(url.searchParams.get('batch'));
     const row = await env.DB.prepare('SELECT * FROM batches WHERE batch_number = ? AND published = 1').bind(batch).first();
     if (!row) throw new HttpError(404, 'Certificate not found.');
+    if (url.searchParams.has('version') && url.searchParams.get('version') !== row.updated_at) {
+      throw new HttpError(409, 'This certificate was updated. Please look up the lot again.');
+    }
     const file = await env.CERTIFICATES.get(row.certificate_key);
     if (!file) throw new HttpError(404, 'Certificate file is unavailable. Please contact Peregrine.');
     const type = file.httpMetadata?.contentType || 'application/pdf';
@@ -84,7 +127,15 @@ async function route(request, env) {
     await authorize(request, env);
     if (request.method === 'GET') {
       const { results } = await env.DB.prepare('SELECT * FROM batches ORDER BY updated_at DESC').all();
-      return json(results);
+      const batches = results.map(withAnalysis);
+      const legacy = batches.find(row => row.batch_number === reviewedReport.lot && !row.analysis);
+      if (legacy) {
+        const file = await env.CERTIFICATES.get(legacy.certificate_key);
+        if (file?.httpMetadata?.contentType === reviewedReport.type && await matchesFile(await file.arrayBuffer(), reviewedReport.sha256)) {
+          legacy.analysis = reviewedReport.analysis;
+        }
+      }
+      return json(batches);
     }
     if (request.method === 'POST') {
       if (Number(request.headers.get('Content-Length')) > MAX_FILE + 20000) throw new HttpError(413, 'Certificate must be smaller than 10 MB.');
@@ -95,12 +146,15 @@ async function route(request, env) {
       const id = String(form.get('id') ?? '');
       const existing = id ? await env.DB.prepare('SELECT * FROM batches WHERE id = ?').bind(id).first() : null;
       if (id && !existing) throw new HttpError(404, 'Batch no longer exists.');
+      const staleEdit = 'This batch has changed. Refresh the page and check the latest certificate before saving.';
+      if (existing && form.has('updated_at') && form.get('updated_at') !== existing.updated_at) throw new HttpError(409, staleEdit);
       const duplicate = await env.DB.prepare('SELECT id FROM batches WHERE batch_number = ?').bind(batch).first();
       if (duplicate && duplicate.id !== id) throw new HttpError(409, 'This lot number already exists. Edit the existing batch instead.');
       const certificate = form.get('certificate');
       let key = existing?.certificate_key;
       let name = existing?.certificate_name;
       const hasFile = certificate instanceof File && certificate.size > 0;
+      const analysis = readAnalysis(form, hasFile ? null : existing?.analysis_json);
       if (hasFile) {
         if (certificate.size > MAX_FILE) throw new HttpError(413, 'Certificate must be smaller than 10 MB.');
         const bytes = new Uint8Array(await certificate.arrayBuffer());
@@ -114,11 +168,17 @@ async function route(request, env) {
       const now = new Date().toISOString();
       const recordId = id || crypto.randomUUID();
       try {
-        await env.DB.prepare(`INSERT INTO batches (id, batch_number, product_name, certificate_key, certificate_name, published, created_at, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET
-          batch_number=excluded.batch_number, product_name=excluded.product_name, certificate_key=excluded.certificate_key,
-          certificate_name=excluded.certificate_name, published=excluded.published, updated_at=excluded.updated_at`)
-          .bind(recordId, batch, product, key, name, form.get('published') === 'true' ? 1 : 0, existing?.created_at ?? now, now).run();
+        const values = [batch, product, key, name, form.get('published') === 'true' ? 1 : 0, analysis, now];
+        if (existing) {
+          const update = await env.DB.prepare(`UPDATE batches SET batch_number=?, product_name=?, certificate_key=?,
+            certificate_name=?, published=?, analysis_json=?, updated_at=? WHERE id=? AND updated_at=?`)
+            .bind(...values, id, existing.updated_at).run();
+          if (!update.meta.changes) throw new HttpError(409, staleEdit);
+        } else {
+          await env.DB.prepare(`INSERT INTO batches (batch_number, product_name, certificate_key, certificate_name,
+            published, analysis_json, updated_at, id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+            .bind(...values, recordId, now).run();
+        }
       } catch (error) {
         if (hasFile) await env.CERTIFICATES.delete(key);
         if (String(error).includes('UNIQUE')) throw new HttpError(409, 'This lot number already exists.');

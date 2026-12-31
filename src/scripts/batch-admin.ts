@@ -1,10 +1,12 @@
 import { certificateRequest } from '../lib/certificate-api';
 import { batchLink, batchQrSvg } from '../lib/batch-links';
-type Batch = { id: string; batch_number: string; product_name: string; certificate_name: string; published: number; updated_at: string };
+import { analysisFields, polyphenolFormat, type Analysis } from '../lib/analysis-fields';
+type Batch = { id: string; batch_number: string; product_name: string; certificate_name: string; published: number; updated_at: string; analysis: Analysis | null };
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const login = el<HTMLFormElement>('login-form');
 const form = el<HTMLFormElement>('batch-form');
 const dialog = el<HTMLDialogElement>('batch-dialog');
+const fileInput = el<HTMLInputElement>('edit-file');
 const deletion = el<HTMLDialogElement>('delete-dialog');
 let token = sessionStorage.getItem('batch-admin-token') || '';
 let batches: Batch[] = [];
@@ -29,7 +31,9 @@ function render() {
   el('empty-state').textContent = batches.length ? 'No batches match your search.' : 'No batches yet. Add your first batch certificate.';
   for (const batch of filtered) {
     const row = document.createElement('tr');
-    for (const value of [batch.batch_number, batch.product_name, batch.certificate_name, batch.published ? 'Published' : 'Draft', new Date(batch.updated_at).toLocaleDateString('en-GB')]) {
+    const level = batch.analysis?.polyphenols_mg_kg;
+    const polyphenols = level == null ? '—' : `${polyphenolFormat.format(level)} mg/kg`;
+    for (const value of [batch.batch_number, batch.product_name, polyphenols, batch.certificate_name, batch.published ? 'Published' : 'Draft', new Date(batch.updated_at).toLocaleDateString('en-GB')]) {
       const td = document.createElement('td'); td.textContent = value; row.append(td);
     }
     const actions = document.createElement('td');
@@ -90,13 +94,40 @@ async function load() {
 function openEditor(batch?: Batch) {
   form.reset();
   (form.elements.namedItem('id') as HTMLInputElement).value = batch?.id ?? '';
+  (form.elements.namedItem('updated_at') as HTMLInputElement).value = batch?.updated_at ?? '';
   el<HTMLInputElement>('edit-number').value = batch?.batch_number ?? '';
   el<HTMLInputElement>('edit-product').value = batch?.product_name ?? 'LIVA Organic Extra Virgin Olive Oil';
   (form.elements.namedItem('published') as HTMLInputElement).checked = !!batch?.published;
-  el<HTMLInputElement>('edit-file').required = !batch;
+  fileInput.required = !batch;
+  const inputs = analysisFields.map(({ name }) => {
+    const input = el<HTMLInputElement>(`edit-${name}`);
+    input.value = String(batch?.analysis?.[name] ?? '');
+    return { input, original: input.value };
+  });
+  const note = el('replacement-note');
+  note.hidden = true;
+  let beforeUpload: string[] | undefined;
+  fileInput.onchange = () => {
+    note.hidden = true;
+    if (!fileInput.files?.length) {
+      const previous = beforeUpload;
+      if (previous) inputs.forEach(({ input }, index) => { input.value = previous[index]; });
+      beforeUpload = undefined;
+      return;
+    }
+    // Keep edits made before the first selection, and restore them if it is cancelled.
+    const switchingFiles = !!beforeUpload;
+    beforeUpload ??= inputs.map(({ input }) => input.value);
+    for (const { input, original } of inputs) {
+      if (input.value && (switchingFiles || input.value === original)) {
+        input.value = '';
+        note.hidden = false;
+      }
+    }
+  };
   el('current-file').textContent = batch ? `Current: ${batch.certificate_name}. Leave unchanged to keep this file.` : '';
   el('editor-title').textContent = batch ? 'Edit batch' : 'Add batch';
-  el('editor-message').textContent = ''; dialog.showModal();
+  el('editor-message').textContent = ''; dialog.showModal(); dialog.scrollTop = 0;
 }
 login.addEventListener('submit', async event => {
   event.preventDefault(); const button = login.querySelector('button')!; button.disabled = true;
@@ -114,7 +145,7 @@ el('cancel-edit').addEventListener('click', () => { if (!saving) dialog.close();
 dialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
 form.addEventListener('submit', async event => {
   event.preventDefault(); const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
-  const file = el<HTMLInputElement>('edit-file').files?.[0];
+  const file = fileInput.files?.[0];
   if (file && file.size > 10 * 1024 * 1024) { el('editor-message').textContent = 'Certificate must be smaller than 10 MB.'; return; }
   saving = true; button.disabled = true; el('editor-message').textContent = 'Saving batch...';
   const data = new FormData(form); data.set('published', String((form.elements.namedItem('published') as HTMLInputElement).checked));

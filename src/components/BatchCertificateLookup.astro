@@ -67,7 +67,7 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
 </style>
 
 <script>
-  import { certificateView } from '../lib/batch-analysis';
+  import { certificateView, populateAnalysis } from '../lib/batch-analysis';
   import { CertificateError, lookupBase, lookupBatch } from '../lib/certificate-api';
 
   document.querySelectorAll<HTMLElement>('[data-batch-lookup]').forEach(root => {
@@ -140,7 +140,9 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
         const batch = await lookupBatch(batchNumber, signal);
         if (current !== requestId) return;
         message.textContent = 'Loading your certificate…';
-        const response = await fetch(`${lookupBase}/certificate?batch=${encodeURIComponent(batch.batch_number)}`, { signal });
+        const params = new URLSearchParams({ batch: batch.batch_number, version: batch.updated_at });
+        const response = await fetch(`${lookupBase}/certificate?${params}`, { signal });
+        if (response.status === 409) throw new CertificateError('This certificate was updated. Please look up the lot again.');
         if (!response.ok) {
           throw new CertificateError('We found your lot number but couldn’t load the certificate. Please try again or contact Peregrine.');
         }
@@ -156,19 +158,18 @@ const Heading = Astro.props.standalone ? 'h1' : 'h2';
         if (current !== requestId) return;
 
         certificateUrl = URL.createObjectURL(file);
-        const summary = root.querySelector<HTMLTemplateElement>(`template[data-summary="${view.summary}"]`)!;
+        const summary = root.querySelector<HTMLTemplateElement>('template[data-summary]')!;
         const documentPanel = root.querySelector<HTMLTemplateElement>(`template[data-document="${view.document}"]`)!;
         preview.append(summary.content.cloneNode(true), documentPanel.content.cloneNode(true));
-        const product = preview.querySelector<HTMLElement>('[data-product]');
-        if (product) product.textContent = batch.product_name;
-        if (brand) brand.hidden = view.summary === 'generic';
+        populateAnalysis(preview, batch, view);
+        if (brand) brand.hidden = !view.isLiva;
         for (const anchor of preview.querySelectorAll<HTMLAnchorElement>('[data-view-certificate]')) {
           anchor.href = certificateUrl;
         }
         const filePreview = preview.querySelector<HTMLElement>('[data-file-preview]');
         if (filePreview && extension === 'pdf') {
           const frame = document.createElement('iframe');
-          frame.src = certificateUrl;
+          frame.src = `${certificateUrl}#toolbar=0&navpanes=0&view=Fit`;
           frame.title = `Certificate for lot ${batch.batch_number}`;
           frame.className = 'block h-[560px] w-full rounded bg-white';
           filePreview.append(frame);

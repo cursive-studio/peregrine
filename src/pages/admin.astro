@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { analysisFields, analysisTextLimit } from '../lib/analysis-fields';
 import '../styles/certificates.css';
 ---
 <BaseLayout title="Batch Management | Peregrine" description="Manage batch certificates.">
@@ -26,20 +27,48 @@ import '../styles/certificates.css';
         </div>
         <div class="mb-5 max-w-md"><label for="search">Search batches</label><input id="search" type="search" placeholder="Lot number or product" /></div>
         <p id="dashboard-message" role="status" class="message"></p>
-        <div class="overflow-x-auto"><table class="w-full min-w-[700px]"><thead><tr><th>Lot number</th><th>Product</th><th>Certificate</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="batch-rows"></tbody></table></div>
+        <div class="overflow-x-auto"><table class="w-full min-w-[800px]"><thead><tr><th>Lot number</th><th>Product</th><th>Polyphenols</th><th>Certificate</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="batch-rows"></tbody></table></div>
         <p id="empty-state" hidden class="border-b border-neutral-200 py-16 text-center muted">No batches yet. Add your first batch certificate.</p>
       </section>
     </main>
     <dialog id="batch-dialog" aria-labelledby="editor-title">
-      <h2 id="editor-title" class="mb-8 text-2xl font-medium">Add batch</h2>
-      <form id="batch-form">
+      <form id="batch-form" autocomplete="off">
         <input type="hidden" name="id" />
-        <div class="field"><label for="edit-number">Lot number</label><input id="edit-number" name="batch_number" required maxlength="80" autocomplete="off" /></div>
-        <div class="field"><label for="edit-product">Product name</label><input id="edit-product" name="product_name" required maxlength="160" value="LIVA Organic Extra Virgin Olive Oil" /></div>
-        <div class="field"><label for="edit-file">Certificate (PDF, JPG, PNG, WebP or GIF; up to 10 MB)</label><input id="edit-file" name="certificate" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" /><p id="current-file" class="mt-2 text-sm muted"></p></div>
-        <label class="flex! items-center gap-3"><input type="checkbox" name="published" class="h-4 w-4" /> Published on customer lookup</label>
-        <p id="editor-message" role="status" class="message"></p>
-        <div class="mt-8 flex justify-end gap-3"><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save batch</button></div>
+        <input type="hidden" name="updated_at" />
+        <div class="p-5 sm:p-8">
+          <h2 id="editor-title" class="mb-5 text-2xl font-medium">Add batch</h2>
+          <div class="grid gap-4 sm:grid-cols-[2fr_3fr]">
+            <div><label for="edit-number">Lot number</label><input id="edit-number" name="batch_number" required maxlength="80" /></div>
+            <div><label for="edit-product">Product name</label><input id="edit-product" name="product_name" required maxlength="160" value="LIVA Organic Extra Virgin Olive Oil" /></div>
+            <div class="col-span-full min-w-0">
+              <label for="edit-file">Certificate <span class="muted">(PDF, JPG, PNG, WebP or GIF up to 10 MB)</span></label>
+              <input id="edit-file" name="certificate" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif,.pdf,.jpg,.jpeg,.png,.webp,.gif" aria-describedby="current-file" />
+              <p id="current-file" class="mt-2 text-sm wrap-anywhere muted empty:hidden"></p>
+            </div>
+          </div>
+          <fieldset class="mt-6 min-w-0 border-t border-neutral-200">
+            <legend class="float-left w-full pt-5 text-lg font-medium">Analysis details <span class="text-sm font-normal muted">(optional)</span></legend>
+            <p class="clear-both pt-1 text-sm muted">Enter the values from this certificate. Customers can see these details when you publish the batch.</p>
+            <p id="replacement-note" hidden role="status" class="mt-3 rounded-md bg-amber-50 p-3 text-sm">Previous values cleared. Check the new certificate before saving.</p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              {analysisFields.map(({ name, label, type }) => (
+                <div class:list={['min-w-0', { 'col-span-full': name === 'laboratory' }]}>
+                  <label for={`edit-${name}`}>{label}</label>
+                  <input id={`edit-${name}`} name={name} type={type}
+                    {...(type === 'number' ? { min: 0, max: 1000000, step: 'any', inputmode: 'decimal' } : {})}
+                    maxlength={type === 'text' ? analysisTextLimit : undefined} />
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+        <div class="sticky bottom-0 border-t border-neutral-200 bg-white px-5 py-4 sm:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="mb-0! flex! items-center gap-3"><input type="checkbox" name="published" class="h-4 w-4" /> Published on customer lookup</label>
+            <div class="ml-auto flex gap-3"><button type="button" id="cancel-edit">Cancel</button><button type="submit" class="primary">Save batch</button></div>
+          </div>
+          <p id="editor-message" role="status" class="message"></p>
+        </div>
       </form>
     </dialog>
     <dialog id="delete-dialog" aria-labelledby="delete-title">
@@ -50,3 +79,16 @@ import '../styles/certificates.css';
   </div>
 </BaseLayout>
 <script src="../scripts/batch-admin.ts"></script>
+
+<style>
+  #batch-dialog { width: min(744px, calc(100% - 32px)); padding: 0; scroll-padding-bottom: 140px; }
+  #batch-dialog input { min-width: 0; }
+  #edit-file { padding: 4px 12px 4px 4px; font-size: 14px; }
+  #edit-file::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 16px;
+    background: #f2f2ef;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+</style>
