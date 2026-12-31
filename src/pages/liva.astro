@@ -4,9 +4,9 @@ import Navbar from "../components/Navbar.astro";
 import Button from "../components/Button.astro";
 import PillLink from "../components/PillLink.astro";
 import BatchCertificateLookup from "../components/BatchCertificateLookup.astro";
+import PolyphenolGuide from "../components/PolyphenolGuide.astro";
 
 const amazonUrl = "https://www.amazon.co.uk/dp/B0GQWBKKBR";
-const wholesaleUrl = "mailto:info@peregrinecreativegroup.com?subject=LIVA%20wholesale%20enquiry";
 const specSheetUrl = "mailto:info@peregrinecreativegroup.com?subject=LIVA%20spec%20sheet";
 
 const highlights = [
@@ -14,21 +14,6 @@ const highlights = [
   { label: "Acidity", value: "<0.3%" },
   { label: "Olive variety", value: "Koroneiki" },
   { label: "Origin", value: "Kalamata, Greece" },
-];
-
-const customers = [
-  {
-    title: "Retail & delis",
-    copy: "A premium, award-winning shelf product with PDO and organic credentials your customers recognise.",
-  },
-  {
-    title: "Hospitality",
-    copy: "A robust, peppery finishing oil for restaurants and hotels that want provenance on the table.",
-  },
-  {
-    title: "Research & clinics",
-    copy: "Consistent, documented polyphenol levels, with independent lab results for every batch.",
-  },
 ];
 ---
 
@@ -112,21 +97,7 @@ const customers = [
       </div>
     </section>
 
-    <!-- Who we supply -->
-    <section class="bg-stone px-5 pb-20 md:px-10 md:pb-28 lg:px-14 lg:pb-36" aria-labelledby="supply-heading">
-      <div class="mx-auto max-w-[1328px]">
-        <h2 id="supply-heading" class="mb-14 text-liva-section">Who we supply</h2>
-        <ul class="grid gap-6 md:grid-cols-3" role="list">
-          {customers.map((customer) => (
-            <li class="flex flex-col gap-3.5 bg-white p-9">
-              <h3 class="text-2xl font-medium">{customer.title}</h3>
-              <p class="text-base leading-[1.55] text-muted">{customer.copy}</p>
-            </li>
-          ))}
-        </ul>
-        <Button href={wholesaleUrl} variant="outline" class="mt-8">Wholesale enquiries</Button>
-      </div>
-    </section>
+    <PolyphenolGuide />
 
     <!-- Closing: buy a bottle -->
     <section class="px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-36" aria-labelledby="consumer-heading">

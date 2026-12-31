@@ -1,0 +1,133 @@
+---
+const topics = [
+  {
+    question: "What are polyphenols?",
+    paragraphs: [
+      "Polyphenols are natural compounds in olives. They contribute to the bitterness of extra virgin olive oil and the peppery finish you feel at the back of your throat. As antioxidants, they help slow oxidation in the oil.",
+      "Polyphenol levels vary with the olive variety, the timing of the harvest and how the oil is extracted and stored.",
+    ],
+  },
+  {
+    question: "How we preserve our polyphenols",
+    paragraphs: [
+      "LIVA Groves harvests Koroneiki olives early, while they’re still green and rich in polyphenols.",
+      "Within hours of picking, the olives go to a local mill. There, the team extracts the oil at 23°C. This low temperature helps preserve the oil’s flavour and natural compounds.",
+      "The dark glass bottle helps protect the oil from light.",
+    ],
+  },
+  {
+    question: "Polyphenols & the passage of time",
+    paragraphs: [
+      "The polyphenol content of extra virgin olive oil generally falls over time. Exposure to heat, light and oxygen can speed up that process.",
+      "The figure on a certificate of analysis tells you how much the oil contained when the laboratory tested it. The amount in your bottle may have changed since then.",
+    ],
+  },
+  {
+    question: "How to store your olive oil",
+    paragraphs: [
+      "A few simple habits help protect the flavour and polyphenols in your olive oil.",
+    ],
+    tips: [
+      { icon: "thermometer", text: "Keep the bottle in a cool, dark cupboard." },
+      { icon: "sun", text: "Avoid direct sunlight and heat from the hob or oven." },
+      { icon: "lock", text: "Screw the cap back on tightly after each use." },
+      { icon: "calendar", text: "For the freshest flavour, aim to use the oil within three months of opening." },
+    ],
+  },
+];
+---
+
+<section id="polyphenols" aria-labelledby="polyphenols-heading"
+  class="mx-auto mt-20 grid max-w-[1440px] scroll-mt-24 gap-y-6 px-5 md:mt-28 md:px-10 lg:mt-36 lg:grid-cols-[minmax(0,1fr)_50%] lg:gap-x-20 lg:px-14">
+  <div class="harvest relative isolate flex min-h-56 items-end overflow-hidden rounded-xl px-5 pb-7 md:min-h-80 md:px-10 lg:px-14 lg:pb-14">
+    <img
+      src="/liva/olive-tree.jpg"
+      alt="Picking olives by hand in a sunlit grove"
+      width="1184"
+      height="864"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+    <h2 id="polyphenols-heading" class="text-liva-section text-white">
+      Understanding &amp;<br />Preserving Polyphenols
+    </h2>
+  </div>
+
+  <div class="flex min-w-0 flex-col gap-2 lg:gap-3">
+    {topics.map(({ question, paragraphs, tips }, index) => (
+      <details name="liva-polyphenols" open={index === 0}
+        class="group rounded-[10px] bg-stone open:bg-white open:inset-ring open:inset-ring-stone-line lg:rounded-xl">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-[inherit] py-3.5 pr-3 pl-4 text-lg/6 font-medium tracking-[-0.023em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:gap-4 lg:py-[18px] lg:pr-5 lg:pl-7 lg:text-xl/7">
+          {question}
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#dee4d5] group-open:bg-lime lg:size-10">
+            <picture class="group-open:rotate-180">
+              <source media="(min-width: 64rem)" srcset="/liva/polyphenols/chevron.svg" />
+              <img src="/liva/polyphenols/chevron-mobile.svg" alt="" />
+            </picture>
+          </span>
+        </summary>
+        <div class="space-y-3 px-4 pb-5 text-base/6 tracking-[-0.0164em] text-muted lg:px-7 lg:pb-7">
+          {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          {tips && (
+            <ul role="list" class="space-y-3">
+              {tips.map(({ icon, text }) => (
+                <li class="flex items-center gap-3">
+                  <img src={`/liva/polyphenols/${icon}.svg`} alt="" class="shrink-0" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .harvest::after {
+    --start: 28%;
+    --middle: 60%;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(9 15 5 / 1%), rgb(9 15 5 / 5%) var(--start), rgb(9 15 5 / 55%) var(--middle), rgb(9 15 5 / 85%));
+  }
+
+  @media (min-width: 64rem) {
+    .harvest::after {
+      --start: 46%;
+      --middle: 75%;
+    }
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details, summary span, picture {
+      transition: background-color 380ms ease-in-out, rotate 380ms ease-in-out;
+    }
+
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+      details {
+        interpolate-size: allow-keywords;
+      }
+
+      details::details-content {
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: block-size 380ms ease-in-out, opacity 380ms ease-in-out, content-visibility 380ms allow-discrete;
+      }
+
+      details[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+  }
+</style>
